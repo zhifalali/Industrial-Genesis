@@ -7,6 +7,7 @@
 
 ### 进行中
 
+- ⚠️ **当前构建不能正常游玩**：内容尚未完整，无法正常通关，仅供开发预览
 - `ig_heat_block`：自定义热源方块与方块实体，接通 Create 热源谓词（脚本状态存于 BlockEntity NBT）
 - `igfluids` 模组规格推进至 v1.19：流体分层、物态表、更新协议（见 `IG-FLUID-MOD-TASK.md`）
 - KubeJS 教程文档《从入门到精通》修订中
