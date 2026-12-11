@@ -1,0 +1,4 @@
+{
+  "LevelEvents/afterExplosion": "ExplosionEventJS.After",
+  "LevelEvents/beforeExplosion": "ExplosionEventJS.Before"
+}

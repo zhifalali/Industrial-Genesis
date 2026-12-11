@@ -1,0 +1,62 @@
+# ============================================================
+# Industrial Genesis — 忽略规则
+# 原则：只把「源文件」入库，构建产物、运行环境、大二进制全部排除。
+# ============================================================
+
+# ---------- 运行环境 / 大体积二进制（约 3.3 GB） ----------
+# 便携式 Minecraft 启动器实例（assets / libraries / versions）
+.minecraft/
+# Java 运行时
+java/
+# 整合包导出物（每个 3–30 MB 的二进制 zip）
+*.mrpack
+版本/*.zip
+版本/*.jar
+
+# ---------- LaTeX 构建产物（kubejs-word/） ----------
+**/_minted/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.xdv
+*.idx
+*.ind
+*.ilg
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+*.lof
+*.lot
+*.run.xml
+*.bcf
+# 编译出的 PDF（可用 构建说明.md 里的命令重新生成）
+*.pdf
+# 编译过程中的中间转储
+kubejs-word/build-pass*.txt
+kubejs-word/.xd-*.txt
+kubejs-word/.xv-*.txt
+
+# ---------- 临时文件 / 缓存 / 崩溃日志 ----------
+__pycache__/
+*.pyc
+*.tmp
+*.swp
+*~
+**/*.bak
+**/*.bak-*
+hs_err_pid*.log
+hs_err_pid*
+# 误重定向产生的临时抓取文件
+nosuch
+
+# ---------- 编辑器 / 系统 ----------
+.vscode/settings.json
+Thumbs.db
+desktop.ini

@@ -1,0 +1,1593 @@
+\chapter{整合包脚本用到的类}
+
+本章收录本整合包（Industrial Genesis）的 KubeJS 脚本\textbf{真正引用过}的 Java 类，共 28 个。
+另有 7 个基础类（java.math.BigInteger、java.math.BigDecimal、net.minecraft.world.item.Item、
+net.minecraft.world.level.block.Block、net.minecraft.world.entity.Entity、net.minecraft.world.phys.AABB、
+dev.latvian.mods.kubejs.util.JsonIO）已分别写在本书的「数学相关」「游戏数据」「数据处理」三章里，本章不再重复。
+
+\textbf{读本章前必须知道的四件事}：
+
+\begin{enumerate}
+\item \textbf{脚本里的 Block、Item、Ingredient、Component 不是原版类。}它们是 KubeJS 注册的全局包装类，
+依次对应 BlockWrapper、ItemWrapper、IngredientWrapper、TextWrapper；只有 Items、Blocks 才是原版类。
+本章遇到包装类时，节标题会写成「脚本里的 Block」这种形式，并在正文里给出真实类名。
+（KubeJS 的 ItemWrapper 素材里没有单独的成员表，本章不展开；原版 Item 见本书「游戏数据」一章，
+全局 Item 的常用写法见本书「物品的表示」与「创建物品」两节。）
+\item \textbf{原版类的成员名在字节码里是 SRG 名（m\_ 开头、f\_ 开头的乱码名）。}
+脚本里能写可读的官方名（getMaxStackSize 这种），靠的是 Rhino 自带的映射表 mm.jsmappings。
+本章表格一律列\textbf{脚本里能直接写的官方名}，并在表后用一行 verbatim 给出 ClassDump 的原始 SRG 名，方便复核。
+\item \textbf{KubeJS 给游戏类追加的方法在 Java 里带 kjs\$ 前缀，脚本里去掉前缀写。}
+例如 Java 里叫 kjs\$getId，脚本里写 item.getId()。
+\item \textbf{原版类与部分 mod 类要先拿到类才能用静态成员。}
+脚本全局名（GTMaterials、GTMaterialFlags、Block、Ingredient、Component 等）由 KubeJS 与 GTCEu 的插件直接绑定，
+可以直接写；而 net.minecraft 下的原版类、Forge 事件类、Jade 的类都要先
+\mintinline{java}{Java.loadClass('全限定类名')} 拿到类对象再使用。
+\end{enumerate}
+
+\textbf{本章的取材与省略}：类清单来自对整合包脚本的引用统计与 .class 文件的真实解析；
+成员表只列脚本真正用到、或者对写脚本最有代表性的 public 成员，标注「其余见源码」的类请按需回查对应 jar。
+表格里凡是素材作者标注为误报或存疑的条目（例如 shaozhuan.js 里那 8 处 Items 其实是 NBT 键 nbt.Items），
+本章都不作为真实引用收录。
+
+\section{GTMaterials}
+
+com.gregtechceu.gtceu.common.data.GTMaterials
+
+\textbf{一句话定位}：GTCEu 的\textbf{材料常量总表}，脚本里写 \mintinline{java}{GTMaterials.IRON} 这样取到一个 Material 对象，再改它的属性。
+本整合包脚本用到 355 次（gtm/main.js 343 次、ores.js 12 次），是出现最多的类。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{GTMaterials 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|static get(String) : Material| & 按材料名取 Material，唯一实用方法\\
+\verb|static init() : void| & GTCEu 内部注册用，脚本不要调\\
+\verb|GTMaterials.<材料名> : Material| & 材料常量字段，共 661 个 static 字段（如 Iron、Gold）\\
+\end{longtable}}
+
+\textbf{已被本整合包脚本实际用到、且逐个确认存在的 47 个材料字段}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{GTMaterials 中已确认被脚本用到的材料字段}\\
+\hline
+\heiti\large{字段} & \heiti\large{说明} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{字段} & \heiti\large{说明} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|Pyrite| & 黄铁矿，引用 15 次，全表最多\\
+\verb|Quartzite| & 石英岩，14 次\\
+\verb|Emerald| & 绿宝石，9 次\\
+\verb|Magnetite| & 磁铁矿，9 次\\
+\verb|Chalcopyrite| & 黄铜矿，8 次\\
+\verb|Sphalerite| & 闪锌矿，8 次\\
+\verb|Gold| & 金，8 次\\
+\verb|Galena| & 方铅矿，7 次\\
+\verb|Molybdenite| & 辉钼矿，6 次\\
+\verb|Silver| & 银，6 次\\
+\verb|Beryllium| & 铍，6 次\\
+\verb|Cassiterite| & 锡石，5 次\\
+\verb|Graphite| & 石墨，5 次\\
+\verb|Calcite| & 方解石，5 次\\
+\verb|Spodumene| & 锂辉石，5 次\\
+\verb|Osmiridium| & 铱锇合金，5 次\\
+\verb|Rutile| & 金红石，5 次\\
+\verb|Cobalt| & 钴，5 次\\
+\verb|Sulfur| & 硫，5 次\\
+\verb|Realgar| & 雄黄，4 次\\
+\verb|Chromite| & 铬铁矿\\
+\verb|Talc| & 滑石\\
+\verb|Coal| & 煤炭\\
+\verb|NetherQuartz| & 下界石英\\
+\verb|Barite| & 重晶石\\
+\verb|Bornite| & 斑铜矿\\
+\verb|Bismuth| & 铋\\
+\verb|Tungsten| & 钨\\
+\verb|Monazite| & 独居石\\
+\verb|Mica| & 云母\\
+\verb|Pentlandite| & 镍黄铁矿\\
+\verb|Iron| & 铁\\
+\verb|Cooperite| & 谢尔顿矿\\
+\verb|Scheelite| & 白钨矿\\
+\verb|RockSalt| & 岩盐\\
+\verb|Redstone| & 红石\\
+\verb|Hematite| & 赤铁矿\\
+\verb|Gypsum| & 石膏\\
+\verb|Rhodium| & 铑，ores.js 直接用到\\
+\verb|Coke| & 焦煤，ores.js 直接用到\\
+\verb|RareEarth| & 稀土，ores.js 直接用到\\
+\verb|Borax| & 硼砂，ores.js 直接用到\\
+\verb|MagnesiumDiboride| & 二硼化镁，ores.js 直接用到\\
+\verb|Zinc| & 锌，ores.js 直接用到\\
+\verb|Indium| & 铟，ores.js 直接用到\\
+\verb|Molybdenum| & 钼，ores.js 直接用到\\
+\verb|Cobaltite| & 辉钴矿\\
+\end{longtable}}
+
+其余材料字段见 GTCEu 源码（字段总数 661 个，本章只列脚本用到的这 47 个）。
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+const mat = GTMaterials.Pyrite
+const prop = new $OreProperty(4, 3, false)
+GTMaterials.Pyrite.setProperty(PropertyKey.ORE, prop)
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item 类里\textbf{没有} getAll 之类的方法，别按其他模组的习惯写；需要材料总表请到 GTMaterialRegistry，
+本章不展开。
+\item 材料字段名区分大小写，且是驼峰写法（NetherQuartz、RockSalt），不是全大写。
+\item 素材已查证：LIGNITE、Al2O3、PbS、ZnS、CaF2、HgS 这 6 个名字\textbf{不是} GTMaterials 的字段。
+LIGNITE 来自 MaterialIconSet.LIGNITE；Al2O3、PbS、ZnS、CaF2、HgS 只出现在 Metallurgy.js 的注释里，
+不是代码引用。语义最接近的既有材料是 PbS 对应 Galena、ZnS 对应 ZincSulfide、HgS 对应 Cinnabar；
+Al2O3 与 CaF2 在 GTCEu 里没有对应材料，ores.js 为此新建了 fluorite 材料。
+\end{enumerate}
+
+表里成员名的 SRG 溯源（ClassDump 原始输出）：
+\begin{verbatim}
+<init>()V、S init()V、S get(Ljava/lang/String;)Lcom/gregtechceu/gtceu/api/data/chemical/material/Material;
+\end{verbatim}
+
+\section{脚本里的 Block}
+dev.latvian.mods.kubejs.bindings.BlockWrapper
+
+\textbf{一句话定位}：KubeJS 提供的\textbf{方块查表工具}，把方块 id 字符串变成真正的原版 Block 对象。
+脚本里的 \mintinline{java}{Block.getBlock('minecraft:stone')} 走的就是这个包装类，
+证据是 gtm/main.js 13 次、Worldgen.js 5 次，写法统一为 Block.getBlock(...)。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{脚本里的 Block（BlockWrapper）的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|static getBlock(ResourceLocation) : Block| & 按 id 取方块，脚本最常用\\
+\verb|static getId(Block) : ResourceLocation| & 反向：方块对象转 id\\
+\verb|static getTypeList() : List| & 全部已注册方块列表\\
+\verb|static getTaggedIds(ResourceLocation) : List| & 取某个方块标签下的所有 id\\
+\verb|static id(ResourceLocation) : BlockIDPredicate| & 构造按 id 匹配的方块谓词\\
+\verb|static id(ResourceLocation, Map) : BlockIDPredicate| & 带属性条件的 id 谓词\\
+\verb|static entity(ResourceLocation) : BlockEntityPredicate| & 按方块实体类型构造谓词\\
+\verb|static custom(BlockPredicate) : BlockPredicate| & 包一个自定义谓词\\
+\verb|static getFacing() : Map| & 朝向属性对照表\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+const block = Block.getBlock('minecraft:stone')
+const state = block.defaultBlockState()
+console.info(block.getId())
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item 全局 Block \textbf{不是}原版 net.minecraft.world.level.block.Block，而是 KubeJS 的 BlockWrapper；
+原版方块类写在本书「游戏数据」那一章。
+\item getBlock 返回的才是原版 Block 对象，所以 \mintinline{java}{.defaultBlockState()} 这类原版方法要写在返回值上面，
+不能写成 Block.defaultBlockState()。
+\item 需要原版 Block 的静态成员（如 Block.byItem）时必须先
+\mintinline{java}{Java.loadClass('net.minecraft.world.level.block.Block')}。
+\item 脚本事件里的 \mintinline{java}{event.block} 又是另一个东西：它是 KubeJS 的 BlockContainerJS，
+三者的区别见本书「游戏数据」一章的方块小节。
+\end{enumerate}
+
+\section{脚本里的 Ingredient}
+dev.latvian.mods.kubejs.bindings.IngredientWrapper
+
+\textbf{一句话定位}：KubeJS 的\textbf{配方原料工厂}，Ingredient.of('\#tag') 把标签字符串变成可用原料。
+本整合包用到它的是 createcasing.js 1 次、stressRecipes.js 2 次、Dig\_limits.js 1 次、
+Metallurgy.js 6 次、notreepunching.js 1 次。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{脚本里的 Ingredient（IngredientWrapper）的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|static of(Ingredient) : Ingredient| & 原样返回（空值安全）\\
+\verb|static of(Ingredient, int) : InputItem| & 带数量的配方输入\\
+\verb|static isIngredient(Object) : boolean| & 判断是否为原料\\
+\verb|static custom(Ingredient, Predicate) : Ingredient| & 自定义匹配原料\\
+\verb|static custom(Predicate) : Ingredient| & 纯谓词原料\\
+\verb|static customNBT(Ingredient, Predicate) : Ingredient| & 带 NBT 判定的原料\\
+\verb|static registerCustomIngredientAction(String, CustomIngredientActionCallback) : void| & 注册自定义原料行为\\
+\verb|static none : Ingredient| & 空原料常量（静态字段）\\
+\verb|static all : Ingredient| & 匹配一切的原料常量（静态字段）\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+ServerEvents.recipes(event => {
+  event.shapeless('minecraft:stick', [Ingredient.of('#kubejs:pickaxes')])
+})
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item 脚本里的 Ingredient.of('\#kubejs:pickaxes') 走的是\textbf{上面第一行那个} KubeJS 包装方法（参数是标签字符串），
+\textbf{不是}原版 Ingredient.of(TagKey)。
+\item of 返回的对象随后用 .itemIds、.getTags() 这类 JS 访问器读取，这些访问器由 KubeJS 在 JS 侧暴露。
+\item 原版 net.minecraft.world.item.crafting.Ingredient 与这个包装类同名，写脚本时不要混淆；
+需要原版静态成员（如 EMPTY）时要 Java.loadClass 先取类。
+\end{enumerate}
+
+\section{Items}
+net.minecraft.world.item.Items
+
+\textbf{一句话定位}：原版\textbf{物品常量总表}（1255 个 public static 字段），全局名 Items 就绑定到这个类，
+它是真正的原版类，不是包装类。
+
+\textbf{重要提醒}：\textbf{本整合包脚本实际上没有直接引用 Items 类。}
+素材里统计到的 \mintinline{java}{shaozhuan.js=8} 经逐行核对是误报 —— 那 8 处是 NBT 复合标签的键名
+\mintinline{java}{nbt.Items}（见 shaozhuan.js 第 67、69、92、96、98 行的 nbt.Items.size()、nbt.Items.push(...)、nbt.Items.get(i)），
+与这个类无关；Dig\_limits.js 第 33 行与 startup\_scripts/example.js 第 38 行里的 Items 也只是 JSDoc 注释文字。
+下面只作\textbf{参考用示例}，不代表本整合包在用。
+
+\textbf{常用成员（参考用，均已逐个确认存在）}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{Items 的常用字段（参考）}\\
+\hline
+\heiti\large{字段} & \heiti\large{说明} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{字段} & \heiti\large{说明} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|static CLAY_BALL : Item| & 黏土球（对应 minecraft:clay 相关写法）\\
+\verb|static BRICK : Item| & 砖（土窑产物 minecraft:brick）\\
+\verb|static TERRACOTTA : Item| & 陶瓦（土窑产物 minecraft:terracotta）\\
+\verb|static CLAY : Item| & 黏土块（土窑原料）\\
+\verb|static IRON_PICKAXE : Item| & 铁镐（挖掘限制系统的工具）\\
+\verb|static IRON_AXE : Item| & 铁斧\\
+\verb|static IRON_INGOT : Item| & 铁锭\\
+\verb|static RAW_IRON : Item| & 粗铁\\
+\verb|static IRON_NUGGET : Item| & 铁粒\\
+\verb|static IRON_BLOCK : Item| & 铁块\\
+\verb|static IRON_ORE : Item| & 铁矿石\\
+\verb|static DEEPSLATE_IRON_ORE : Item| & 深层铁矿石\\
+\verb|static COPPER_INGOT : Item| & 铜锭\\
+\verb|static GOLD_INGOT : Item| & 金锭\\
+\verb|static DIAMOND : Item| & 钻石\\
+\verb|static REDSTONE : Item| & 红石粉\\
+\verb|static COAL : Item| & 煤炭\\
+\verb|static CHARCOAL : Item| & 木炭\\
+\verb|static QUARTZ : Item| & 下界石英\\
+\verb|static NETHER_QUARTZ_ORE : Item| & 下界石英矿石\\
+\verb|static GLOWSTONE : Item| & 萤石\\
+\verb|static STONE : Item| & 石头\\
+\verb|static GRANITE : Item| & 花岗岩\\
+\verb|static DIORITE : Item| & 闪长岩\\
+\verb|static DEEPSLATE : Item| & 深板岩\\
+\verb|static COBBLED_DEEPSLATE : Item| & 深板岩圆石\\
+\verb|static SANDSTONE : Item| & 砂岩\\
+\verb|static SAND : Item| & 沙子\\
+\verb|static NETHERRACK : Item| & 下界岩\\
+\verb|static BASALT : Item| & 玄武岩\\
+\verb|static BLACKSTONE : Item| & 黑石\\
+\verb|static END_STONE : Item| & 末地石\\
+\verb|static STICK : Item| & 木棍\\
+\verb|static GUNPOWDER : Item| & 火药\\
+\verb|static FLINT : Item| & 燧石\\
+\verb|static BUCKET : Item| & 桶\\
+\verb|static WATER_BUCKET : Item| & 水桶\\
+\verb|static CRAFTING_TABLE : Item| & 工作台\\
+\verb|static FURNACE : Item| & 熔炉\\
+\verb|static AIR : Item| & 空气\\
+\verb|static registerItem(String, Item) : Item| & GTCEu 之外的自注册入口（方法）\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+// 本整合包脚本没有直接引用 Items；下面只是写法参考
+const stack = Item.of('minecraft:clay_ball')
+const item = stack.item
+console.info(item.getDescriptionId())
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item Items 是原版类，脚本全局名 Items 直接绑定到它；但脚本里更常用的是 KubeJS 的 Item.of(...) 写法。
+\item 别把全局 Items（原版类）与全局 Item（KubeJS 的 ItemWrapper 包装类）当成同一个东西。
+\item 上面这些字段名在字节码里同样是 SRG 名，脚本里写官方名即可。
+\end{enumerate}
+
+表里字段名的 SRG 溯源（ClassDump 原始名）：
+\begin{verbatim}
+CLAY_BALL=f_42461_、BRICK=f_42460_、TERRACOTTA=f_42199_、IRON_PICKAXE=f_42385_、STONE=f_41905_
+\end{verbatim}
+该类共 1255 个 public static 字段加 6 个 register 方法（ClassDump 全量输出 1264 个成员）。
+
+\section{PropertyKey}
+
+com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey
+
+\textbf{一句话定位}：材料\textbf{属性槽的键}，配 Material.setProperty(key, value) 用来给材料加或换某个属性。
+ores.js 用到 8 次，写法统一为 GTMaterials.X.setProperty(PropertyKey.ORE, prop)。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{PropertyKey 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|static ORE : PropertyKey| & 矿石属性（ores.js 唯一使用项）\\
+\verb|static DUST : PropertyKey| & 粉属性\\
+\verb|static INGOT : PropertyKey| & 锭属性\\
+\verb|static GEM : PropertyKey| & 宝石属性\\
+\verb|static FLUID : PropertyKey| & 流体属性\\
+\verb|static BLAST : PropertyKey| & 高炉属性\\
+\verb|static ALLOY_BLAST : PropertyKey| & 合金高炉属性\\
+\verb|static FLUID_PIPE : PropertyKey| & 流体管道属性\\
+\verb|static ITEM_PIPE : PropertyKey| & 物品管道属性\\
+\verb|static POLYMER : PropertyKey| & 聚合物属性\\
+\verb|static WOOD : PropertyKey| & 木头属性\\
+\verb|static ROTOR : PropertyKey| & 转子属性\\
+\verb|static WIRE : PropertyKey| & 线缆属性\\
+\verb|static TOOL : PropertyKey| & 工具属性\\
+\verb|static ARMOR : PropertyKey| & 盔甲属性\\
+\verb|static HAZARD : PropertyKey| & 危害属性\\
+\verb|static EMPTY : PropertyKey| & 空占位\\
+\verb|getKey() : String| & 键名\\
+\verb|getType() : Class| & 属性实现类\\
+\verb|cast(IMaterialProperty) : IMaterialProperty| & 类型转换\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+const $PropertyKey = Java.loadClass('com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey')
+const $OreProperty = Java.loadClass('com.gregtechceu.gtceu.api.data.chemical.material.properties.OreProperty')
+GTMaterials.Pyrite.setProperty($PropertyKey.ORE, new $OreProperty(4, 3, false))
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item 属性键必须与属性值配套：ORE 配 OreProperty，DUST 配 DustProperty，塞错类型会在运行时类型转换失败。
+\item 这些字段名与官方名一致（GTCEu 不过 MC 混淆），可以直接照抄。
+\end{enumerate}
+
+表里成员名的 SRG 溯源（ClassDump 原始名）：字段名与官方名一致（Forge 与 GTCEu 的类不经 MC 混淆）。
+
+\section{OreProperty}
+
+com.gregtechceu.gtceu.api.data.chemical.material.properties.OreProperty
+
+\textbf{一句话定位}：\textbf{矿石属性的值对象}，控制矿脉尺寸、副产物、洗涤产物等。
+ores.js 里先用 \mintinline{java}{Java.loadClass('com.gregtechceu.gtceu.api.data.chemical.material.properties.OreProperty')}
+取到类，再 \mintinline{java}{new $OreProperty(...)} 造实例，然后配 PropertyKey.ORE 塞给材料。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{OreProperty 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|OreProperty() : OreProperty| & 空构造\\
+\verb|OreProperty(int, int) : OreProperty| & 指定矿石尺寸与副产物个数\\
+\verb|OreProperty(int, int, boolean) : OreProperty| & 再加一个是否自发光的开关，脚本用的就是这一种\\
+\verb|addOreByProducts(Material...) : void| & 追加矿石副产物（脚本用到）\\
+\verb|setOreByProducts(Material...) : void| & 覆盖副产物（可变参数版本）\\
+\verb|setOreByProducts(Collection) : void| & 覆盖副产物（集合版本）\\
+\verb|getOreByProduct(int) : Material| & 取第 n 个副产物\\
+\verb|getOreByProducts() : List| & 全部副产物\\
+\verb|setWashedIn(Material) : void| & 设置洗涤液\\
+\verb|setWashedIn(Material, int) : void| & 设置洗涤液并指定消耗量\\
+\verb|getWashedIn() : ObjectIntPair| & 取洗涤液\\
+\verb|setSeparatedInto(Material...) : void| & 设置离心分离产物\\
+\verb|getSeparatedInto() : List| & 取离心分离产物\\
+\verb|setDirectSmeltResult(Material) : void| & 设置直接冶炼产物\\
+\verb|getDirectSmeltResult() : Material| & 取直接冶炼产物\\
+\verb|setOreMultiplier(int) : void| & 设置矿石产出倍率\\
+\verb|getOreMultiplier() : int| & 取矿石产出倍率\\
+\verb|setByProductMultiplier(int) : void| & 设置副产物倍率\\
+\verb|getByProductMultiplier() : int| & 取副产物倍率\\
+\verb|setEmissive(boolean) : void| & 设置是否自发光\\
+\verb|isEmissive() : boolean| & 是否自发光\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+const $OreProperty = Java.loadClass('com.gregtechceu.gtceu.api.data.chemical.material.properties.OreProperty')
+const $PropertyKey = Java.loadClass('com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey')
+
+const prop = new $OreProperty(4, 3, false)
+prop.addOreByProducts(GTMaterials.Sulfur, GTMaterials.Cobalt)
+prop.setWashedIn(GTMaterials.Sodium, 100)
+GTMaterials.Pyrite.setProperty($PropertyKey.ORE, prop)
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item 三种构造的差别只在参数个数，1.20.1 版 GTCEu 里没有别的重载，别按老版本写法传 4 个参数。
+\item 先 Java.loadClass 再 new，类过滤器只允许白名单内的包（net.minecraft、dev.latvian.mods.kubejs，以及各 mod 的注入白名单）。
+\end{enumerate}
+
+\section{TagKey}
+
+net.minecraft.tags.TagKey
+
+\textbf{一句话定位}：原版\textbf{标签的键}；本整合包脚本只用它的 toString() 结果做字符串比较。
+用到的地方是 example.js 5 次、Dig\_limits.js 1 次，写法形如
+\mintinline{java}{t.toString() == 'TagKey[minecraft:item / kubejs:pickaxes]'}。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{TagKey 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|static create(ResourceKey, ResourceLocation) : TagKey| & 由注册表键加 id 造标签键\\
+\verb|location() : ResourceLocation| & 标签 id\\
+\verb|registry() : ResourceKey| & 所属注册表\\
+\verb|isFor(ResourceKey) : boolean| & 是否属于某注册表\\
+\verb|cast(ResourceKey) : Optional| & 安全转换\\
+\verb|static codec(ResourceKey) : Codec| & 序列化器\\
+\verb|static hashedCodec(ResourceKey) : Codec| & 带哈希的序列化器\\
+\verb|equals/hashCode/toString| & 值语义与 TagKey[minecraft:item / 标签id] 这种文本形式\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+const $TagKey = Java.loadClass('net.minecraft.tags.TagKey')
+BlockEvents.broken('minecraft:stone', event => {
+  const tags = event.block.getTags()
+  tags.forEach(t => {
+    if (t.toString() == 'TagKey[minecraft:item / kubejs:pickaxes]') {
+      console.info('[TAG] hit')
+    }
+  })
+})
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item example.js 里那个字符串就是 toString() 的输出格式：TagKey[注册表id / 标签id]，中间的空格与斜杠都不能省。
+\item 与原版 Java 返回值比较时统一用 ==（Rhino 会统一处理），不要用 ===。
+\end{enumerate}
+
+表里成员名的 SRG 溯源（ClassDump 原始名）：
+\begin{verbatim}
+create=m_203882_、location=m_203868_、registry=m_203867_、isFor=m_207645_、cast=m_207647_、codec=m_203877_、hashedCodec=m_203886_
+\end{verbatim}
+
+\section{脚本里的 Component 与 Text}
+dev.latvian.mods.kubejs.bindings.TextWrapper
+
+\textbf{一句话定位}：KubeJS 的\textbf{文本构造工具}；Component 与 Text 是同一个包装类的两个全局别名
+（BuiltinKubeJSPlugin 的常量池里，Text 后面紧跟 TextWrapper 这个类名，
+紧接着出现的 Component 之后没有新的类名字符串，说明它复用了同一份绑定）。
+本整合包用到 5 次，集中在 startup\_scripts/example.js 与 client\_scripts/example.js：
+Component.red(...)、Component.translate(...).append(...)、Component.green(...)。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{脚本里的 Component（TextWrapper）的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|static translate(String) : MutableComponent| & 翻译键文本（example.js 用到）\\
+\verb|static translate(String, Object...) : MutableComponent| & 带参数的翻译键\\
+\verb|static translatable(String) : MutableComponent| & translate 的别名\\
+\verb|static translatable(String, Object...) : MutableComponent| & translate 别名的带参形式\\
+\verb|static literal(String) : MutableComponent| & 字面文本\\
+\verb|static string(String) : MutableComponent| & 字符串化文本\\
+\verb|static of(Object) : MutableComponent| & 任意对象转文本\\
+\verb|static ofString(String) : MutableComponent| & 字符串转文本\\
+\verb|static red(Object) : MutableComponent| & 红色（example.js 用到）\\
+\verb|static green(Object) : MutableComponent| & 绿色（example.js 用到）\\
+\verb|static gold(Object) : MutableComponent| & 金色\\
+\verb|static yellow(Object) : MutableComponent| & 黄色\\
+\verb|static aqua(Object) : MutableComponent| & 青色\\
+\verb|static blue(Object) : MutableComponent| & 蓝色\\
+\verb|static darkRed(Object) : MutableComponent| & 深红色\\
+\verb|static darkGreen(Object) : MutableComponent| & 深绿色\\
+\verb|static gray(Object) : MutableComponent| & 灰色\\
+\verb|static white(Object) : MutableComponent| & 白色\\
+\verb|static empty() : MutableComponent| & 空文本\\
+\verb|static join(Component...) : MutableComponent| & 拼接\\
+\verb|static join(MutableComponent, Iterable) : MutableComponent| & 带分隔符拼接\\
+\verb|static keybind(String) : MutableComponent| & 按键名文本\\
+\verb|static score(String, String) : MutableComponent| & 记分板文本\\
+\verb|static selector(String) : MutableComponent| & 选择器文本\\
+\verb|static selector(String, Component) : MutableComponent| & 带分隔符的选择器文本\\
+\verb|static prettyPrintNbt(Tag) : Component| & 美化输出 NBT\\
+\verb|static isEmpty(Component) : boolean| & 是否空文本\\
+\end{longtable}}
+
+其余 8 种颜色与其余少量方法见 KubeJS 源码（同名的静态方法一共 26 个）。
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+PlayerEvents.loggedIn(event => {
+  event.player.tell(Component.translate('text.ig.welcome').append(Component.green(' OK')))
+})
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item 全局 Component 与全局 Text 等价，随便用哪个。
+\item 它\textbf{不是}原版 net.minecraft.network.chat.Component；原版那个类写在本书「游戏数据」一章，
+需要原版静态成员时要 Java.loadClass 先取类。
+\item 需要纯字符串时用 getString()（原版方法），不要指望 toString() 给出可读文本。
+\end{enumerate}
+
+\section{脚本里的 GTMaterialIconType}
+com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconType
+
+\textbf{一句话定位}：材料的\textbf{贴图与模型类型}常量表（粉、锭、板、矿石等）。
+Worldgen.js 用到 5 次，写法是 \mintinline{java}{.materialIconType(GTMaterialIconType.ore)}。
+
+\textbf{名字上的坑}：GTMaterialIconType \textbf{不是真实类名}，是 GTCEu 的 KubeJS 绑定别名；
+GregTechKubeJSPlugin 的常量池里，这个字符串后面紧跟的类名就是 MaterialIconType。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{MaterialIconType 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|static ore : MaterialIconType| & 矿石贴图（Worldgen.js 用到）\\
+\verb|static oreEmissive : MaterialIconType| & 自发光矿石\\
+\verb|static oreSmall : MaterialIconType| & 小矿石\\
+\verb|static rawOre : MaterialIconType| & 粗矿\\
+\verb|static rawOreBlock : MaterialIconType| & 粗矿块\\
+\verb|static crushed : MaterialIconType| & 粉碎矿\\
+\verb|static crushedPurified : MaterialIconType| & 纯净粉碎矿\\
+\verb|static crushedRefined : MaterialIconType| & 精炼粉碎矿\\
+\verb|static dust : MaterialIconType| & 粉\\
+\verb|static dustSmall : MaterialIconType| & 小撮粉\\
+\verb|static dustTiny : MaterialIconType| & 微量粉\\
+\verb|static dustImpure : MaterialIconType| & 不纯的粉\\
+\verb|static dustPure : MaterialIconType| & 纯净的粉\\
+\verb|static ingot : MaterialIconType| & 锭\\
+\verb|static ingotHot : MaterialIconType| & 热锭\\
+\verb|static ingotDouble : MaterialIconType| & 双锭\\
+\verb|static ingotTriple : MaterialIconType| & 三锭\\
+\verb|static ingotQuadruple : MaterialIconType| & 四锭\\
+\verb|static ingotQuintuple : MaterialIconType| & 五锭\\
+\verb|static gem : MaterialIconType| & 宝石\\
+\verb|static gemChipped : MaterialIconType| & 有缺口的宝石\\
+\verb|static gemFlawed : MaterialIconType| & 有瑕疵的宝石\\
+\verb|static gemFlawless : MaterialIconType| & 无瑕的宝石\\
+\verb|static gemExquisite : MaterialIconType| & 精致的宝石\\
+\verb|static plate : MaterialIconType| & 板\\
+\verb|static plateDouble : MaterialIconType| & 双重板\\
+\verb|static plateTriple : MaterialIconType| & 三重板\\
+\verb|static plateQuadruple : MaterialIconType| & 四重板\\
+\verb|static plateQuintuple : MaterialIconType| & 五重板\\
+\verb|static plateDense : MaterialIconType| & 致密板\\
+\verb|static rod : MaterialIconType| & 杆\\
+\verb|static rodLong : MaterialIconType| & 长杆\\
+\verb|static bolt : MaterialIconType| & 螺栓\\
+\verb|static screw : MaterialIconType| & 螺丝\\
+\verb|static ring : MaterialIconType| & 环\\
+\verb|static round : MaterialIconType| & 圆\\
+\verb|static foil : MaterialIconType| & 箔\\
+\verb|static gear : MaterialIconType| & 齿轮\\
+\verb|static gearSmall : MaterialIconType| & 小齿轮\\
+\verb|static rotor : MaterialIconType| & 转子\\
+\verb|static spring : MaterialIconType| & 弹簧\\
+\verb|static springSmall : MaterialIconType| & 小弹簧\\
+\verb|static wire : MaterialIconType| & 线缆\\
+\verb|static wireFine : MaterialIconType| & 细线\\
+\verb|static lens : MaterialIconType| & 透镜\\
+\verb|static toolHeadSword : MaterialIconType| & 剑刃头\\
+\verb|static toolHeadPickaxe : MaterialIconType| & 镐头\\
+\verb|static toolHeadShovel : MaterialIconType| & 锹头\\
+\verb|static toolHeadAxe : MaterialIconType| & 斧头\\
+\verb|static toolHeadHoe : MaterialIconType| & 锄头\\
+\verb|static toolHeadHammer : MaterialIconType| & 锤头\\
+\verb|static toolHeadFile : MaterialIconType| & 锉刀头\\
+\verb|static toolHeadSaw : MaterialIconType| & 锯片头\\
+\verb|static toolHeadBuzzSaw : MaterialIconType| & 圆锯头\\
+\verb|static toolHeadDrill : MaterialIconType| & 钻头\\
+\verb|static toolHeadChainsaw : MaterialIconType| & 链锯头\\
+\verb|static toolHeadScythe : MaterialIconType| & 镰刀头\\
+\verb|static toolHeadScrewdriver : MaterialIconType| & 螺丝刀头\\
+\verb|static toolHeadWrench : MaterialIconType| & 扳手头\\
+\verb|static toolHeadWireCutter : MaterialIconType| & 剪线钳头\\
+\verb|static turbineBlade : MaterialIconType| & 涡轮叶片\\
+\verb|static nugget : MaterialIconType| & 粒\\
+\verb|static block : MaterialIconType| & 块\\
+\verb|static frameGt : MaterialIconType| & 框架\\
+\verb|static seed : MaterialIconType| & 种子\\
+\verb|static crop : MaterialIconType| & 作物\\
+\verb|static essence : MaterialIconType| & 精华\\
+\verb|static liquid : MaterialIconType| & 液态\\
+\verb|static gas : MaterialIconType| & 气态\\
+\verb|static plasma : MaterialIconType| & 等离子态\\
+\verb|static molten : MaterialIconType| & 熔融态\\
+\verb|static getByName(String) : MaterialIconType| & 按名查\\
+\verb|static ICON_TYPES : Map| & 全量注册表\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+GTCEuStartupEvents.registry('gtceu:tag_prefix', event => {
+  event.create('ochrum', 'ore')
+    .materialIconType(GTMaterialIconType.ore)
+})
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item 字段名区分大小写，一律小驼峰（oreEmissive、rawOreBlock、toolHeadSword），没有全大写写法。
+\item 这些字段名与官方名一致（GTCEu 不过 MC 混淆），可直接照抄。
+\end{enumerate}
+
+\section{脚本里的 GTMaterialIconSet}
+com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet
+
+\textbf{一句话定位}：材料的\textbf{贴图配色风格}；ores.js 用到 5 次，写法是
+\mintinline{java}{.iconSet(GTMaterialIconSet.LIGNITE)}，5 个新建宝石材料全都用这一套。
+
+\textbf{名字上的坑}：GTMaterialIconSet 同样是绑定别名，真实类为 MaterialIconSet。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{MaterialIconSet 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|static LIGNITE : MaterialIconSet| & 褐煤风格（ores.js 唯一使用项）\\
+\verb|static DULL : MaterialIconSet| & 哑光金属\\
+\verb|static METALLIC : MaterialIconSet| & 金属\\
+\verb|static MAGNETIC : MaterialIconSet| & 磁性\\
+\verb|static SHINY : MaterialIconSet| & 光亮\\
+\verb|static BRIGHT : MaterialIconSet| & 高亮\\
+\verb|static DIAMOND : MaterialIconSet| & 钻石风格\\
+\verb|static EMERALD : MaterialIconSet| & 绿宝石风格\\
+\verb|static RUBY : MaterialIconSet| & 红宝石风格\\
+\verb|static OPAL : MaterialIconSet| & 猫眼石风格\\
+\verb|static LAPIS : MaterialIconSet| & 青金石风格\\
+\verb|static CERTUS : MaterialIconSet| & 赛特斯石英风格\\
+\verb|static QUARTZ : MaterialIconSet| & 石英风格\\
+\verb|static GEM_HORIZONTAL : MaterialIconSet| & 横向宝石\\
+\verb|static GEM_VERTICAL : MaterialIconSet| & 纵向宝石\\
+\verb|static GLASS : MaterialIconSet| & 玻璃\\
+\verb|static NETHERSTAR : MaterialIconSet| & 下界之星\\
+\verb|static RADIOACTIVE : MaterialIconSet| & 放射性\\
+\verb|static FINE : MaterialIconSet| & 细腻\\
+\verb|static SAND : MaterialIconSet| & 沙质\\
+\verb|static WOOD : MaterialIconSet| & 木质\\
+\verb|static ROUGH : MaterialIconSet| & 粗糙\\
+\verb|static FLINT : MaterialIconSet| & 燧石\\
+\verb|static FLUID : MaterialIconSet| & 流体\\
+\verb|static getByName(String) : MaterialIconSet| & 按名查\\
+\verb|static ICON_SETS : Map| & 全量注册表\\
+\verb|name : String| & 名字（实例字段）\\
+\verb|id : int| & 序号（实例字段）\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+GTCEuStartupEvents.registry('gtceu:material', event => {
+  event.create('fluorite')
+    .iconSet(GTMaterialIconSet.LIGNITE)
+    .flags(GTMaterialFlags.CRYSTALLIZABLE)
+})
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item 注意区分同类里的 LIGNITE（MaterialIconSet 的字段，脚本用的就是它）与 GTMaterials 里并不存在的 LIGNITE。
+\item 新材料的贴图风格要挑一个已有的 IconSet，撞不上就会缺贴图。
+\end{enumerate}
+
+\section{脚本里的 GTMaterialFlags}
+com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags
+
+\textbf{一句话定位}：材料的\textbf{行为开关位}，决定 GTCEu 为一个材料生成哪些物品与配方。
+ores.js 用到 4 次，写法是 \mintinline{java}{.flags(GTMaterialFlags.CRYSTALLIZABLE)}。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{MaterialFlags 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|static CRYSTALLIZABLE : MaterialFlag| & 可结晶（ores.js 用到）\\
+\verb|static IS_MAGNETIC : MaterialFlag| & 有磁性\\
+\verb|static GENERATE_PLATE : MaterialFlag| & 生成板\\
+\verb|static GENERATE_DENSE : MaterialFlag| & 生成致密板\\
+\verb|static GENERATE_FOIL : MaterialFlag| & 生成箔\\
+\verb|static GENERATE_ROD : MaterialFlag| & 生成杆\\
+\verb|static GENERATE_LONG_ROD : MaterialFlag| & 生成长杆\\
+\verb|static GENERATE_BOLT_SCREW : MaterialFlag| & 生成螺栓与螺丝\\
+\verb|static GENERATE_GEAR : MaterialFlag| & 生成齿轮\\
+\verb|static GENERATE_SMALL_GEAR : MaterialFlag| & 生成小齿轮\\
+\verb|static GENERATE_ROTOR : MaterialFlag| & 生成转子\\
+\verb|static GENERATE_RING : MaterialFlag| & 生成环\\
+\verb|static GENERATE_ROUND : MaterialFlag| & 生成圆\\
+\verb|static GENERATE_SPRING : MaterialFlag| & 生成弹簧\\
+\verb|static GENERATE_SPRING_SMALL : MaterialFlag| & 生成小弹簧\\
+\verb|static GENERATE_FINE_WIRE : MaterialFlag| & 生成细线\\
+\verb|static GENERATE_LENS : MaterialFlag| & 生成透镜\\
+\verb|static GENERATE_FRAME : MaterialFlag| & 生成框架\\
+\verb|static NO_UNIFICATION : MaterialFlag| & 不参与统一化\\
+\verb|static DISABLE_MATERIAL_RECIPES : MaterialFlag| & 关闭自动配方\\
+\verb|static DECOMPOSITION_BY_ELECTROLYZING : MaterialFlag| & 走电解分解\\
+\verb|static DECOMPOSITION_BY_CENTRIFUGING : MaterialFlag| & 走离心分解\\
+\verb|static DISABLE_DECOMPOSITION : MaterialFlag| & 关闭分解\\
+\verb|static EXPLOSIVE : MaterialFlag| & 易爆\\
+\verb|static FLAMMABLE : MaterialFlag| & 可燃\\
+\verb|static STICKY : MaterialFlag| & 黏性\\
+\verb|static PHOSPHORESCENT : MaterialFlag| & 发光\\
+\verb|static FIRE_RESISTANT : MaterialFlag| & 抗火\\
+\verb|static HIGH_SIFTER_OUTPUT : MaterialFlag| & 筛选产出高\\
+\verb|static MORTAR_GRINDABLE : MaterialFlag| & 可用研钵研磨\\
+\verb|static NO_WORKING : MaterialFlag| & 不可加工\\
+\verb|static NO_SMASHING : MaterialFlag| & 不可锻打\\
+\verb|static NO_SMELTING : MaterialFlag| & 不可冶炼\\
+\verb|static NO_ORE_SMELTING : MaterialFlag| & 矿石不可直接冶炼\\
+\verb|static NO_ORE_PROCESSING_TAB : MaterialFlag| & 不出现在矿石处理界面\\
+\verb|static BLAST_FURNACE_CALCITE_DOUBLE : MaterialFlag| & 高炉加方解石双倍产出\\
+\verb|static BLAST_FURNACE_CALCITE_TRIPLE : MaterialFlag| & 高炉加方解石三倍产出\\
+\verb|static DISABLE_ALLOY_BLAST : MaterialFlag| & 关闭合金高炉\\
+\verb|static DISABLE_ALLOY_PROPERTY : MaterialFlag| & 关闭合金属性\\
+\verb|static SOLDER_MATERIAL : MaterialFlag| & 可作焊料\\
+\verb|static SOLDER_MATERIAL_BAD : MaterialFlag| & 劣质焊料\\
+\verb|static SOLDER_MATERIAL_GOOD : MaterialFlag| & 优质焊料\\
+\verb|static EXCLUDE_BLOCK_CRAFTING_RECIPES : MaterialFlag| & 排除方块合成配方\\
+\verb|static EXCLUDE_PLATE_COMPRESSOR_RECIPE : MaterialFlag| & 排除板压缩机配方\\
+\verb|static EXCLUDE_BLOCK_CRAFTING_BY_HAND_RECIPES : MaterialFlag| & 排除手工方块合成\\
+\verb|static FORCE_GENERATE_BLOCK : MaterialFlag| & 强制生成块\\
+\verb|hasFlag(MaterialFlag) : boolean| & 查单个开关\\
+\verb|addFlags(MaterialFlag...) : MaterialFlags| & 批量加开关（返回自身）\\
+\verb|verify(Material) : void| & 校验\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+GTCEuStartupEvents.registry('gtceu:material', event => {
+  event.create('fluorite')
+    .flags(GTMaterialFlags.CRYSTALLIZABLE)
+    .flags(GTMaterialFlags.GENERATE_PLATE, GTMaterialFlags.GENERATE_ROD)
+})
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item 开关是\textbf{叠加}的：多次调用 flags 是累加，不会互相覆盖。
+\item 材料在注册阶段校验，矛盾组合（例如同时 GENERATE\_ROD 与 NO\_WORKING）会在启动时报错。
+\item 全局名 GTMaterialFlags 是绑定别名，真实类是 MaterialFlags。
+\end{enumerate}
+
+\section{FlatLevelSource}
+
+net.minecraft.world.level.levelgen.FlatLevelSource
+
+\textbf{一句话定位}：\textbf{超平坦世界的区块生成器}；本整合包只用它做 instanceof 判定，
+在超平坦或虚空世界里关掉挖掘深度惩罚。Dig\_limits.js 用到 4 次。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{FlatLevelSource 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|settings() : FlatLevelGeneratorSettings| & 取平坦世界设置\\
+\verb|getMinY() : int| & 最小 Y\\
+\verb|getGenDepth() : int| & 生成高度\\
+\verb|getSeaLevel() : int| & 海平面高度\\
+\verb|getSpawnHeight(LevelHeightAccessor) : int| & 出生点高度\\
+\verb|getBaseHeight(int, int, Heightmap$Types, LevelHeightAccessor, RandomState) : int| & 地表高度\\
+\verb|getBaseColumn(int, int, LevelHeightAccessor, RandomState) : NoiseColumn| & 垂直柱\\
+\verb|buildSurface(WorldGenRegion, StructureManager, RandomState, ChunkAccess) : void| & 铺地表\\
+\verb|fillFromNoise(Executor, Blender, RandomState, StructureManager, ChunkAccess) : CompletableFuture| & 填充地形\\
+\verb|applyCarvers(WorldGenRegion, long, RandomState, BiomeManager, StructureManager, ChunkAccess, GenerationStep$Carving) : void| & 挖洞\\
+\verb|createState(HolderLookup, RandomState, long) : ChunkGeneratorStructureState| & 结构状态\\
+\verb|spawnOriginalMobs(WorldGenRegion) : void| & 刷原版生物\\
+\verb|static CODEC : Codec| & 序列化器\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+const $FlatLevelSource = Java.loadClass('net.minecraft.world.level.levelgen.FlatLevelSource')
+const gen = event.level.getChunkSource().getGenerator()
+if (gen instanceof $FlatLevelSource) {
+  console.info('[DIG] flat world, no depth penalty')
+}
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item 必须先用 Java.loadClass 拿到类再做 instanceof —— 类过滤器白名单是逐类判定的。
+\item 脚本只把它当类型标记用，不实例化它；改超平坦设置要走数据包或原版界面。
+\end{enumerate}
+
+表里成员名的 SRG 溯源（ClassDump 原始名）：
+\begin{verbatim}
+settings=m_64191_、getMinY=m_142062_、getGenDepth=m_6331_、getSeaLevel=m_6337_、getSpawnHeight=m_142051_、buildSurface=m_214194_、fillFromNoise=m_213974_、createState=m_255169_、CODEC=f_64164_
+\end{verbatim}
+
+\section{NoiseBasedChunkGenerator}
+
+net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator
+
+\textbf{一句话定位}：\textbf{普通（噪声）世界生成器}；Dig\_limits.js 只在注释里把它作为「普通主世界生成器」的对照写出来，
+和上面的 FlatLevelSource 一起说明判定逻辑，因此这类只作参考。
+
+\textbf{常用成员（参考用）}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{NoiseBasedChunkGenerator 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|generatorSettings() : Holder| & 噪声生成设置\\
+\verb|createNoiseChunk(ChunkAccess, StructureManager, Blender, RandomState) : NoiseChunk| & 造噪声块\\
+\verb|createBiomes(Executor, RandomState, Blender, StructureManager, ChunkAccess) : CompletableFuture| & 生成生物群系\\
+\verb|createFluidPicker(NoiseGeneratorSettings) : Aquifer$FluidPicker| & 流体选择器\\
+\verb|stable(ResourceKey) : boolean| & 是否稳定维度\\
+\verb|getMinY() : int| & 最小 Y\\
+\verb|getGenDepth() : int| & 生成高度\\
+\verb|getSeaLevel() : int| & 海平面高度\\
+\verb|getBaseHeight(int, int, Heightmap$Types, LevelHeightAccessor, RandomState) : int| & 地表高度\\
+\verb|getBaseColumn(int, int, LevelHeightAccessor, RandomState) : NoiseColumn| & 垂直柱\\
+\verb|buildSurface(...) : void| & 铺地表\\
+\verb|applyCarvers(...) : void| & 挖洞\\
+\verb|fillFromNoise(...) : CompletableFuture| & 填充地形\\
+\verb|spawnOriginalMobs(WorldGenRegion) : void| & 刷生物\\
+\verb|static CODEC : Codec| & 序列化器\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+// Dig_limits.js 里的对照写法：不是超平坦就是普通噪声生成器
+const gen = event.level.getChunkSource().getGenerator()
+if (!(gen instanceof $FlatLevelSource)) {
+  // 普通主世界（NoiseBasedChunkGenerator），保留挖掘深度惩罚
+}
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item 判断「不是超平坦」比判断「是噪声生成器」更稳：其他模组还会塞进自己的生成器。
+\item 表格里有省略号的几行只记录了参数被省略的形式，完整签名请用 tools 目录的 ClassDump 工具回查。
+\end{enumerate}
+
+\section{ItemGenerationCondition}
+
+com.gregtechceu.gtceu.api.data.tag.TagPrefix\$Conditions
+
+\textbf{一句话定位}：一组\textbf{布尔谓词}，Worldgen.js 用它决定自定义矿石前缀在什么条件下才生成物品。
+全局名 ItemGenerationCondition 在脚本里出现 5 次，写法是
+\mintinline{java}{.generationCondition(ItemGenerationCondition.hasOreProperty)}。
+
+\textbf{存疑提示（素材作者标注，属推理链结论）}：ItemGenerationCondition \textbf{不是类名}，GTCEu 全 jar 里也搜不到叫这个名字的类。
+判断它绑定到 TagPrefix\$Conditions 的依据是：GregTechKubeJSPlugin 的常量池里，
+这个字符串之后没有出现新的类名字符串（常量池去重），
+而 TagPrefix\$Conditions 的类名在此之前已经入池，且脚本写的 hasOreProperty 只在该类上存在。
+结论可靠，但不是一对一相邻的直接证据。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{TagPrefix 内部类 Conditions 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|static hasOreProperty : Predicate| & 有矿石属性时成立（脚本用到）\\
+\verb|static hasNoCraftingToolProperty : Predicate| & 无工具属性时成立\\
+\verb|static hasToolProperty : Predicate| & 有工具属性\\
+\verb|static hasGemProperty : Predicate| & 有宝石属性\\
+\verb|static hasDustProperty : Predicate| & 有粉属性\\
+\verb|static hasIngotProperty : Predicate| & 有锭属性\\
+\verb|static hasBlastProperty : Predicate| & 有高炉属性\\
+\verb|static hasRotorProperty : Predicate| & 有转子属性\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+GTCEuStartupEvents.registry('gtceu:tag_prefix', event => {
+  event.create('ochrum', 'ore')
+    .generationCondition(ItemGenerationCondition.hasOreProperty)
+})
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item 该绑定是推理结论（见上），写脚本时按原样使用全局名即可；若换成别的 KubeJS 版本，建议先写探针脚本确认全局名还在。
+\item 这些谓词只做判断，不接受参数，直接当值传进去，不要写成函数调用。
+\end{enumerate}
+
+\section{脚本里的 TagPrefixBuilder 家族}
+com.gregtechceu.gtceu.integration.kjs.builders.prefix.TagPrefixBuilder
+
+\textbf{一句话定位}：GTCEu 的 KubeJS \textbf{前缀构建器}，Worldgen.js 里的链式写法
+\mintinline{java}{event.create('ochrum','ore').stateSupplier(...).baseModelLocation(...).unificationEnabled(true).materialIconType(...).generationCondition(...)}
+中除前两个之外的方法都来自这一族类。
+
+子类：BasicTagPrefixBuilder（对应 event.create(id) 的 basic 形式）、
+OreTagPrefixBuilder（对应 event.create(id,'ore') 的 ore 形式）。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{TagPrefixBuilder 及其子类的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|unificationEnabled(boolean) : TagPrefixBuilder| & 是否参与统一化（Worldgen.js 用到）\\
+\verb|materialIconType(MaterialIconType) : TagPrefixBuilder| & 设置贴图类型（Worldgen.js 用到）\\
+\verb|generationCondition(Predicate) : TagPrefixBuilder| & 生成条件（Worldgen.js 用到）\\
+\verb|idPattern(String) : TagPrefixBuilder| & id 模板\\
+\verb|langValue(String) : TagPrefixBuilder| & 显示名\\
+\verb|materialAmount(long) : TagPrefixBuilder| & 材料消耗量\\
+\verb|generateItem(boolean) : TagPrefixBuilder| & 是否生成物品\\
+\verb|tooltip(BiConsumer) : TagPrefixBuilder| & 悬浮提示\\
+\verb|maxStackSize(int) : TagPrefixBuilder| & 堆叠上限\\
+\verb|setIgnored(Material, ItemLike...) : TagPrefixBuilder| & 忽略某些材料\\
+\verb|addSecondaryMaterial(MaterialStack) : TagPrefixBuilder| & 副材料\\
+\verb|defaultTagPath(String) : TagPrefixBuilder| & 默认标签路径模板\\
+\verb|prefixTagPath(String) : TagPrefixBuilder| & 带前缀的标签路径模板\\
+\verb|prefixOnlyTagPath(String) : TagPrefixBuilder| & 只含前缀的标签路径模板\\
+\verb|unformattedTagPath(String) : TagPrefixBuilder| & 不做格式化的标签路径模板\\
+\verb|customTagPath(String) : TagPrefixBuilder| & 自定义标签路径模板\\
+\verb|miningToolTag(String...) : TagPrefixBuilder| & 用标签字符串指定采掘工具\\
+\verb|miningToolTag(TagKey) : TagPrefixBuilder| & 用标签键指定采掘工具\\
+\verb|register() : TagPrefix| & 完成注册\\
+\verb|stateSupplier(Supplier) : OreTagPrefixBuilder| & 方块状态来源（OreTagPrefixBuilder 特有，Worldgen.js 用到）\\
+\verb|baseModelLocation(ResourceLocation) : OreTagPrefixBuilder| & 方块模型位置（OreTagPrefixBuilder 特有，Worldgen.js 用到）\\
+\verb|materialSupplier(Supplier) : OreTagPrefixBuilder| & 材料来源（矿石前缀专用）\\
+\verb|templateProperties(Supplier) : OreTagPrefixBuilder| & 模板属性（矿石前缀专用）\\
+\verb|doubleDrops(boolean) : OreTagPrefixBuilder| & 是否双倍掉落（矿石前缀专用）\\
+\verb|isSand(boolean) : OreTagPrefixBuilder| & 是否按沙子处理（矿石前缀专用）\\
+\verb|shouldDropAsItem(boolean) : OreTagPrefixBuilder| & 是否直接掉物品（矿石前缀专用）\\
+\end{longtable}}
+
+其余少量方法见 GTCEu 源码。
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+GTCEuStartupEvents.registry('gtceu:tag_prefix', event => {
+  event.create('ochrum', 'ore')
+    .stateSupplier(() => Block.getBlock('create:ochrum').defaultBlockState())
+    .baseModelLocation('create:block/ochrum_natural_0')
+    .unificationEnabled(true)
+    .materialIconType(GTMaterialIconType.ore)
+    .generationCondition(ItemGenerationCondition.hasOreProperty)
+})
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item \textbf{baseModelLocation 在 OreTagPrefixBuilder 上，不在 TagPrefixBuilder 上}，
+只有 event.create(id,'ore') 这条路径调得到；写成 basic 前缀会报找不到方法。
+\item stateSupplier 的参数是 Java 的 Supplier，Rhino 不做 SAM 转换 —— 这里传的是脚本函数，
+是否被接受取决于 GTCEu 的 KubeJS 插件实现；素材未逐条实测，动手前建议写探针脚本确认。
+\item 链式方法都返回构建器自身，可以任意顺序串；最后的 register() 由事件框架自动调用，脚本不用写。
+\end{enumerate}
+
+表里成员名的 SRG 溯源（ClassDump 原始输出，取自 OreTagPrefixBuilder）：
+\begin{verbatim}
+stateSupplier(Ljava/util/function/Supplier;)Lcom/gregtechceu/gtceu/integration/kjs/builders/prefix/OreTagPrefixBuilder;
+baseModelLocation(Lnet/minecraft/resources/ResourceLocation;)Lcom/gregtechceu/gtceu/integration/kjs/builders/prefix/OreTagPrefixBuilder;
+\end{verbatim}
+
+\section{ItemEntity}
+
+net.minecraft.world.entity.item.ItemEntity
+
+\textbf{一句话定位}：\textbf{掉落的物品实体}；本整合包只是 import 备用、并拿它当反例说明，
+实际没有 new 过它。
+
+\textbf{用法证据（含反例）}：\verb|!\import.js| 里有
+\mintinline{java}{Java.loadClass('net.minecraft.world.entity.item.ItemEntity')}；
+stressRecipes.js 的注释写明：旧版脚本写 \mintinline{java}{new ItemEntity(level, ...)} 传包装对象会类型错误，
+后来改用 block.popItem()。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{ItemEntity 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|ItemEntity(Level, double, double, double, ItemStack)| & 常用构造：世界加坐标加物品\\
+\verb|ItemEntity(Level, double, double, double, ItemStack, double, double, double)| & 带初速度的构造\\
+\verb|ItemEntity(EntityType, Level)| & 类型构造\\
+\verb|ItemEntity(ItemEntity)| & 复制构造\\
+\verb|getItem() : ItemStack| & 取物品\\
+\verb|setItem(ItemStack) : void| & 换物品\\
+\verb|getAge() : int| & 存在时长\\
+\verb|setPickUpDelay(int) : void| & 设置拾取延迟\\
+\verb|setDefaultPickUpDelay() : void| & 恢复默认拾取延迟\\
+\verb|setNoPickUpDelay() : void| & 取消拾取延迟\\
+\verb|setNeverPickUp() : void| & 永不被拾取\\
+\verb|hasPickUpDelay() : boolean| & 是否有拾取延迟\\
+\verb|setUnlimitedLifetime() : void| & 永不过期\\
+\verb|setExtendedLifetime() : void| & 延长寿命\\
+\verb|setThrower(UUID) : void| & 设置投掷者\\
+\verb|setTarget(UUID) : void| & 设置吸引目标\\
+\verb|getOwner() : Entity| & 取所属实体\\
+\verb|getSpin(float) : float| & 旋转角\\
+\verb|tick() : void| & 每刻逻辑\\
+\verb|playerTouch(Player) : void| & 玩家碰到时\\
+\verb|hurt(DamageSource, float) : boolean| & 受到伤害\\
+\verb|merge(ItemStack, ItemStack, int) : ItemStack| & 合并两个堆叠\\
+\verb|tryToMerge(ItemEntity) : void| & 尝试与另一掉落物合并\\
+\verb|areMergable(ItemStack, ItemStack) : boolean| & 两个堆叠能否合并\\
+\verb|mergeWithNeighbours() : void| & 与周围掉落物合并\\
+\verb|makeFakeItem() : void| & 变成假物品（不参与合并等）\\
+\verb|readAdditionalSaveData(CompoundTag) : void| & 读 NBT\\
+\verb|addAdditionalSaveData(CompoundTag) : void| & 写 NBT\\
+\verb|copy() : ItemEntity| & 复制实体\\
+\verb|changeDimension(ServerLevel) : Entity| & 换维度\\
+\verb|fireImmune() : boolean| & 是否免疫火焰\\
+\verb|isAttackable() : boolean| & 是否可被攻击\\
+\verb|getName() : Component| & 显示名（掉落物名）\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+// stressRecipes.js 的反例与正解
+// 反例：new ItemEntity(level, x, y, z, stack) —— 传 KubeJS 包装对象会类型错误
+// 正解：直接把物品弹出来
+BlockEvents.broken(event => {
+  event.block.popItem(Item.of('minecraft:diamond'))
+})
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item 想掉落物品优先用 block.popItem() 或 Block.popResource(...)，不必自己 new 实体。
+\item 构造 ItemEntity 要传真正的原版 ItemStack，传 KubeJS 的包装对象会在运行时抛类型错误。
+\item 这个类的成员名同样有 SRG 名，脚本里写官方名。
+\end{enumerate}
+
+表里成员名的 SRG 溯源（ClassDump 原始名）：
+\begin{verbatim}
+getItem=m_32055_、setItem=m_32045_、getAge=m_32059_、setPickUpDelay=m_32010_、tick=m_8119_、hurt=m_6469_
+\end{verbatim}
+
+\section{BlockEntity}
+
+net.minecraft.world.level.block.entity.BlockEntity
+
+\textbf{一句话定位}：\textbf{方块实体基类}；shaozhuan.js 与 stressRecipes.js 里 \mintinline{java}{block.entity} 返回的就是它
+（没有方块实体时返回 null）。stressRecipes.js 用到 1 次，写法是
+\mintinline{java}{const be = block.entity}，随后用 be.serializeNBT()
+与 \mintinline{java}{be['deserializeNBT(net.minecraft.nbt.Tag)'](nbt)}。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{BlockEntity 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|getLevel() : Level| & 所在世界\\
+\verb|setLevel(Level) : void| & 设置世界\\
+\verb|hasLevel() : boolean| & 是否已绑定世界\\
+\verb|getBlockPos() : BlockPos| & 坐标\\
+\verb|getBlockState() : BlockState| & 方块状态\\
+\verb|getType() : BlockEntityType| & 方块实体类型\\
+\verb|setChanged() : void| & 标记已修改待保存（脚本常用）\\
+\verb|saveWithFullMetadata() : CompoundTag| & 带完整元数据存 NBT\\
+\verb|saveWithId() : CompoundTag| & 带 id 存 NBT\\
+\verb|saveWithoutMetadata() : CompoundTag| & 不带元数据存 NBT\\
+\verb|saveAdditional(CompoundTag) : void| & 子类扩展点\\
+\verb|load(CompoundTag) : void| & 读 NBT\\
+\verb|getUpdateTag() : CompoundTag| & 同步用的 NBT\\
+\verb|getUpdatePacket() : Packet| & 同步用的数据包\\
+\verb|saveToItem(ItemStack) : void| & 存进物品（例如箱子被破坏时）\\
+\verb|isRemoved() : boolean| & 是否已移除\\
+\verb|setRemoved() : void| & 标记移除\\
+\verb|clearRemoved() : void| & 清除移除标记\\
+\verb|triggerEvent(int, int) : boolean| & 触发方块事件\\
+\verb|getPosFromTag(CompoundTag) : BlockPos| & 从 NBT 读坐标\\
+\verb|setBlockState(BlockState) : void| & 换状态\\
+\verb|fillCrashReportCategory(CrashReportCategory) : void| & 崩溃报告信息\\
+\verb|onlyOpCanSetNbt() : boolean| & 是否限管理员改 NBT\\
+\verb|static loadStatic(BlockPos, BlockState, CompoundTag) : BlockEntity| & 静态读取\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+BlockEvents.rightClicked(event => {
+  const be = event.block.entity            // 没有就是 null
+  if (be != null) {
+    be.setChanged()
+    const nbt = be.serializeNBT()
+    console.info('[BE] nbt=' + nbt)
+  }
+})
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item serializeNBT() 与 deserializeNBT(Tag) 来自 Forge 的 INBTSerializable 接口，
+\textbf{不在} BlockEntity 自己的成员表里，所以脚本里必须用带签名的下标写法
+\mintinline{java}{be['deserializeNBT(net.minecraft.nbt.Tag)'](nbt)} 来消歧。
+\item block.entity 可能是 null，取到之后先判空再调方法。
+\item 改了方块实体的数据要调 setChanged()，否则不会被保存。
+\end{enumerate}
+
+表里成员名的 SRG 溯源（ClassDump 原始名）：
+\begin{verbatim}
+getLevel=m_58904_、setLevel=m_142339_、getBlockPos=m_58899_、setChanged=m_6596_ 与 m_155232_、load=m_142466_、saveWithFullMetadata=m_187480_、getUpdateTag=m_5995_、getUpdatePacket=m_58483_、setRemoved=m_7651_、saveToItem=m_187476_
+\end{verbatim}
+
+\section{BlockAccessor}
+
+snownee.jade.api.BlockAccessor
+
+\textbf{一句话定位}：Jade 提供给提示回调的\textbf{方块访问器}，用来读取被看方块及其上下文。
+client\_scripts/example.js 先 \mintinline{java}{Java.loadClass("snownee.jade.api.BlockAccessor")}，
+再 \mintinline{java}{accessor instanceof $BlockAccessor} 判定，然后读 acc.player、acc.level、acc.position。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{BlockAccessor 与父类 Accessor 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|getBlock() : Block| & 被看的方块\\
+\verb|getBlockState() : BlockState| & 方块状态\\
+\verb|getBlockEntity() : BlockEntity| & 方块实体（可能为 null）\\
+\verb|getPosition() : BlockPos| & 坐标（脚本写 acc.position）\\
+\verb|getSide() : Direction| & 命中面\\
+\verb|isFakeBlock() : boolean| & 是否假方块（如 EMI 预览）\\
+\verb|getFakeBlock() : ItemStack| & 假方块对应的物品\\
+\verb|getAccessorType() : Class| & 访问器类型\\
+\verb|getLevel() : Level| & 世界（继承自 Accessor，脚本写 acc.level）\\
+\verb|getPlayer() : Player| & 玩家（继承自 Accessor，脚本写 acc.player）\\
+\verb|getServerData() : CompoundTag| & 服务端下发的数据\\
+\verb|getHitResult() : HitResult| & 命中结果\\
+\verb|getPickedResult() : ItemStack| & 中键选取结果\\
+\verb|isServerConnected() : boolean| & 是否连了服务端\\
+\verb|showDetails() : boolean| & 是否显示详情\\
+\verb|getTarget() : Object| & 被访问目标\\
+\verb|toNetwork(FriendlyByteBuf) : void| & 同步\\
+\verb|verifyData(CompoundTag) : boolean| & 校验数据\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+// client_scripts/example.js
+const $BlockAccessor = Java.loadClass("snownee.jade.api.BlockAccessor")
+JadeEvents.onCommonRegistration(event => {
+  event.blockDataProvider('ig:demo', (acc) => {
+    if (acc instanceof $BlockAccessor) {
+      acc.add(Component.literal('pos=' + acc.position))
+    }
+  })
+})
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item instanceof 判定是必要的：Jade 的回调也会传实体、流体等其他访问器进来。
+\item getPlayer() 与 getLevel() \textbf{不在} BlockAccessor 自己身上，它们继承自 snownee.jade.api.Accessor；
+脚本里 acc.player、acc.level 能成立，是因为 Jade 在 JS 侧另开了同名访问器。
+\item Jade 相关代码必须放在 client\_scripts 目录，放到 server\_scripts 会因缺类报错。
+\end{enumerate}
+
+\section{PlayerEvent.BreakSpeed}
+
+net.minecraftforge.event.entity.player.PlayerEvent\$BreakSpeed
+
+\textbf{一句话定位}：\textbf{玩家挖掘方块速度事件}，用来禁掉「工具不对」的挖掘。
+startup\_scripts/example.js 用
+\mintinline{java}{ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerEvent$BreakSpeed', ...)}
+注册，回调里读 event.state、event.entity，并调用 event.cancel()。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{BreakSpeed 与继承成员的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|BreakSpeed(Player, BlockState, float, BlockPos)| & 构造器\\
+\verb|getState() : BlockState| & 被挖方块状态（脚本写 event.state）\\
+\verb|getOriginalSpeed() : float| & 原始速度\\
+\verb|getNewSpeed() : float| & 读最终速度\\
+\verb|setNewSpeed(float) : void| & 改最终速度（事件核心）\\
+\verb|getPosition() : Optional| & 方块坐标（注意返回的是 Optional）\\
+\verb|PlayerEvent.getEntity() : Player| & 玩家（脚本写 event.entity）\\
+\verb|Event.cancel() : void| & 取消事件（脚本用到）\\
+\verb|Event.setCanceled(boolean) : void| & 设置取消状态\\
+\verb|Event.isCanceled() : boolean| & 读取消状态\\
+\verb|Event.isCancelable() : boolean| & 是否可取消\\
+\verb|Event.hasResult() : boolean| & 是否有结果\\
+\verb|Event.getResult() : Event$Result| & 读结果枚举\\
+\verb|Event.setResult(Event$Result) : void| & 写结果枚举\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerEvent$BreakSpeed', event => {
+  if (!event.entity.isCreative()) {
+    event.setNewSpeed(0)
+    event.cancel()
+  }
+})
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item \textbf{该类没有 getPos()}，只有 getPosition()，而且返回 Optional，用之前要拆包；
+事件里也没有 getLevel()，需要世界就从 getEntity().level() 取。
+\item 这是个可取消事件，用 cancel() 或 setCanceled(true) 都行，别用结果枚举。
+\item 事件类名里的 \$ 是内部类分隔符，onEvent 的字符串里必须原样带着它。
+\end{enumerate}
+
+类名里的 SRG 溯源：Forge 事件类不经 MC 混淆，成员名与官方名一致。
+
+\section{BlockEvent.PortalSpawnEvent}
+
+net.minecraftforge.event.level.BlockEvent\$PortalSpawnEvent
+
+\textbf{一句话定位}：\textbf{传送门即将生成事件}；example.js 用它禁止在 Y 大于 -400 的主世界生成传送门，
+注册写法是 \mintinline{java}{ForgeEvents.onEvent('net.minecraftforge.event.level.BlockEvent$PortalSpawnEvent', ...)}，
+回调里取 event.getPos()、event.getLevel()，再 event.setCanceled(true)。
+
+\textbf{常用成员}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{PortalSpawnEvent 与其父类 BlockEvent 的成员}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|PortalSpawnEvent(LevelAccessor, BlockPos, BlockState, PortalShape)| & 构造器\\
+\verb|getPortalSize() : PortalShape| & 即将生成的传送门形状\\
+\verb|getLevel() : LevelAccessor| & 世界（继承自 BlockEvent，脚本用到）\\
+\verb|getPos() : BlockPos| & 生成位置（继承自 BlockEvent，脚本用到）\\
+\verb|getState() : BlockState| & 触发方块状态\\
+\verb|Event.setCanceled(boolean) : void| & 取消事件（脚本用到）\\
+\verb|Event.cancel() : void| & 取消事件\\
+\verb|Event.isCanceled() : boolean| & 读取消状态\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+ForgeEvents.onEvent('net.minecraftforge.event.level.BlockEvent$PortalSpawnEvent', event => {
+  if (event.level.dimension == 'minecraft:overworld' && event.getPos().getY() > -400) {
+    event.setCanceled(true)
+  }
+})
+\end{minted}
+
+\textbf{注意}：
+
+\begin{enumerate}
+\item getPos() 与 getLevel() \textbf{不在} PortalSpawnEvent 自己身上，是父类 BlockEvent 的方法；
+子类里独有的只有 getPortalSize()。
+\item 事件类名里的 \$ 不能省，写成 BlockEvent.PortalSpawnEvent 会注册失败。
+\item 拦截传送门只影响新建，已存在的传送门方块不受影响。
+\end{enumerate}
+
+\section{本章未收录与需要留意的结论}
+
+\textbf{已按要求跳过的类}：dev.latvian.mods.kubejs.util.JsonIO
+（脚本里用到 example.js 2 次、Dig\_limits.js 5 次）。它已写在本书「数据处理」一章，
+这里只留路径备查：kubejs-forge-2001.6.5-build.26.jar 内的 dev/latvian/mods/kubejs/util/JsonIO.class，
+脚本全局名 JsonIO 绑定到它。
+
+\textbf{素材里标注为存疑、本章不作真实引用收录的条目}：
+
+\begin{itemize}
+\item shaozhuan.js 里那 8 处 Items 是 NBT 键 nbt.Items，不是原版 Items 类；Dig\_limits.js 第 33 行与
+startup\_scripts/example.js 第 38 行的 Items 也只是 JSDoc 注释。
+\item LIGNITE 不是 GTMaterials 的字段，它来自 MaterialIconSet。
+\item Al2O3、PbS、ZnS、CaF2、HgS 只出现在 Metallurgy.js 的注释里，不是代码引用。
+\item Item 与 Blocks 两个原版类本章不展开：Item 写在「游戏数据」一章，Blocks 本章只在
+「脚本里的 Block」一节里点明它与包装类的区别。
+\item 原版 Block、原版 Ingredient、原版 Component 的成员表写在别处（分别见「游戏数据」一章与本章对应小节），
+本章只讲脚本真正用到的包装类。
+\end{itemize}
+
+\textbf{素材里记录的方法学结论（复核本章时有用）}：
+
+\begin{itemize}
+\item 实例目录里的 Industrial Genesis.jar 是\textbf{混淆后的原版客户端 jar}（类名形如 bwp、eiu），
+不包含可读的 net/minecraft 路径；可读类名的等价物在工作区之外的 SRG 仓库
+（client-1.20.1-20230612.114412-srg.jar，7436 个类），启动只读它，不写。
+\item 表格里的官方名是用本机两份映射文件换算出来的，不是 ClassDump 的直接输出；
+本机映射文件位置与换算步骤见工具目录里的素材原文。
+\item 换算时有个坑：PowerShell 的哈希表默认大小写不敏感，而混淆成员名区分大小写
+（Items 里 b 与 B 是两个不同字段），必须换成 Ordinal 比较的字典。
+\item 本章 SRG 溯源行里的名字都是复核用的原始名，脚本里\textbf{不要}写它们。
+\end{itemize}

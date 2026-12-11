@@ -1,0 +1,764 @@
+\chapter{数学相关}
+
+\section{BigInteger}
+
+java.math.BigInteger
+
+\textbf{一句话定位}：任意精度整数。JS 里 number 超过 2 的 53 次方就开始丢精度，需要精确的大整数运算（累计产出、哈希、超大配方数字）时用它。
+
+\textbf{常用方法}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{BigInteger 的方法}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|BigInteger.ZERO: BigInteger| & 常量 0\\
+\verb|BigInteger.ONE: BigInteger| & 常量 1\\
+\verb|BigInteger.TEN: BigInteger| & 常量 10\\
+\verb|new BigInteger(String): BigInteger| & 由十进制字符串构造\\
+\verb|new BigInteger(String, int): BigInteger| & 按指定进制构造如 16 进制\\
+\verb|new BigInteger(byte[]): BigInteger| & 由大端二进制补码字节构造\\
+\verb|BigInteger.valueOf(long): BigInteger| & 由 long 构造，最常用的入口\\
+\verb|add(BigInteger): BigInteger| & 加法，返回新对象\\
+\verb|subtract(BigInteger): BigInteger| & 减法，返回新对象\\
+\verb|multiply(BigInteger): BigInteger| & 乘法，返回新对象\\
+\verb|divide(BigInteger): BigInteger| & 整除，向零取整，除数为 0 抛异常\\
+\verb|remainder(BigInteger): BigInteger| & 取余，符号跟被除数\\
+\verb|divideAndRemainder(BigInteger): BigInteger[]| & 一次算出商和余数，返回长度 2 数组\\
+\verb|pow(int): BigInteger| & 幂运算，指数必须非负\\
+\verb|abs(): BigInteger| & 绝对值\\
+\verb|negate(): BigInteger| & 取相反数\\
+\verb|signum(): int| & 返回 -1 / 0 / 1\\
+\verb|gcd(BigInteger): BigInteger| & 最大公约数\\
+\verb|min(BigInteger): BigInteger| & 较小者\\
+\verb|max(BigInteger): BigInteger| & 较大者\\
+\verb|mod(BigInteger): BigInteger| & 取模，结果恒非负\\
+\verb|modPow(BigInteger, BigInteger): BigInteger| & 模幂，做快速幂时用\\
+\verb|modInverse(BigInteger): BigInteger| & 模逆元，不存在时抛异常\\
+\verb|and(BigInteger): BigInteger| & 按位与\\
+\verb|or(BigInteger): BigInteger| & 按位或\\
+\verb|xor(BigInteger): BigInteger| & 按位异或\\
+\verb|not(): BigInteger| & 按位取反\\
+\verb|andNot(BigInteger): BigInteger| & 先取反再与\\
+\verb|shiftLeft(int): BigInteger| & 左移，等价乘 2 的 n 次幂\\
+\verb|shiftRight(int): BigInteger| & 右移，等价整除 2 的 n 次幂\\
+\verb|testBit(int): boolean| & 第 n 位是否为 1\\
+\verb|setBit(int): BigInteger| & 把第 n 位置 1，返回新对象\\
+\verb|clearBit(int): BigInteger| & 把第 n 位清 0，返回新对象\\
+\verb|flipBit(int): BigInteger| & 翻转第 n 位，返回新对象\\
+\verb|getLowestSetBit(): int| & 最低非零位下标，全 0 时返回 -1\\
+\verb|bitLength(): int| & 不含符号位的最小二进制位数\\
+\verb|bitCount(): int| & 二进制中 1 的个数\\
+\verb|compareTo(BigInteger): int| & 大小比较，返回负/零/正\\
+\verb|equals(Object): boolean| & 数值相等判定\\
+\verb|isProbablePrime(int): boolean| & 素性检测，参数是可靠性\\
+\verb|toString(): String| & 转十进制字符串，输出用这个\\
+\verb|toString(int): String| & 转指定进制的字符串\\
+\verb|intValue(): int| & 截断转 int 类型，溢出会丢高位\\
+\verb|longValue(): long| & 截断转 long 类型，可能丢高位\\
+\verb|doubleValue(): double| & 转 double 类型，可能丢精度\\
+\verb|intValueExact(): int| & 精确转 int 类型，溢出抛异常\\
+\verb|longValueExact(): long| & 精确转 long 类型，溢出抛异常\\
+\verb|toByteArray(): byte[]| & 转大端二进制补码字节数组\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+// 精确大整数累计（总产出、哈希之类的场景）
+const BigInteger = Java.loadClass('java.math.BigInteger')
+
+// 静态常量直接用，不需要 new
+let total = BigInteger.ZERO
+total = total.add(BigInteger.valueOf(1000000000000))   // 不可变：必须接住返回值
+console.info('[BIGINT] big=' + total.toString())
+
+// 链式运算：乘 10 再平方
+total = total.multiply(BigInteger.TEN).pow(2)
+console.info('[BIGINT] bits=' + total.bitLength() + ' signum=' + total.signum())
+
+// 取模与整除：mod 的结果恒为非负
+console.info('[BIGINT] mod7=' + total.mod(BigInteger.valueOf(7)).intValue())
+const qr = total.divideAndRemainder(BigInteger.valueOf(3))
+console.info('[BIGINT] q=' + qr[0].toString() + ' r=' + qr[1].toString())
+
+// 比较用 compareTo，返回负数或零或正数
+console.info('[BIGINT] cmp=' + total.compareTo(BigInteger.TEN.pow(26)))
+\end{minted}
+
+\textbf{注意}：BigInteger 不可变，\mintinline{java}{add} 与 \mintinline{java}{multiply} 之类的运算一律返回新对象，必须写成 \verb|a = a.add(b)| 把返回值接住。常量用 \verb|BigInteger.ZERO| 与 \verb|ONE| 与 \verb|TEN| 这几个静态字段，不要写 \verb|new BigInteger('0')|。由 long 构造用静态方法 \verb|BigInteger.valueOf(long)| 最省事，输出前先 \verb|toString()| 转成字符串。
+
+\bigskip
+
+\section{BigDecimal}
+
+java.math.BigDecimal
+
+\textbf{一句话定位}：任意精度十进制小数。double 算 0.1 加 0.2 会得到 0.30000000000000004，BigDecimal 能得到精确的 0.3；做钱、税率、比率、精确百分比时用它。
+
+\textbf{常用方法}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{BigDecimal 的方法}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|BigDecimal.ZERO: BigDecimal| & 常量 0\\
+\verb|BigDecimal.ONE: BigDecimal| & 常量 1\\
+\verb|BigDecimal.TEN: BigDecimal| & 常量 10\\
+\verb|BigDecimal.ROUND_UP: int| & 舍入模式：远离零\\
+\verb|BigDecimal.ROUND_DOWN: int| & 舍入模式：向零截断\\
+\verb|BigDecimal.ROUND_CEILING: int| & 舍入模式：向正无穷\\
+\verb|BigDecimal.ROUND_FLOOR: int| & 舍入模式：向负无穷\\
+\verb|BigDecimal.ROUND_HALF_UP: int| & 舍入模式：四舍五入，最常用\\
+\verb|BigDecimal.ROUND_HALF_EVEN: int| & 舍入模式：银行家舍入\\
+\verb|new BigDecimal(String): BigDecimal| & 由字符串构造，推荐使用，没有二进制误差\\
+\verb|new BigDecimal(double): BigDecimal| & 由 double 构造，会带上浮点误差\\
+\verb|new BigDecimal(int): BigDecimal| & 由 int 构造\\
+\verb|new BigDecimal(long): BigDecimal| & 由 long 构造\\
+\verb|new BigDecimal(BigInteger): BigDecimal| & 由大整数构造\\
+\verb|BigDecimal.valueOf(long): BigDecimal| & 由 long 构造，静态工厂\\
+\verb|BigDecimal.valueOf(long, int): BigDecimal| & 由「未缩放值 + 标度」构造\\
+\verb|BigDecimal.valueOf(double): BigDecimal| & 由 double 构造，内部走字符串，比构造函数干净\\
+\verb|add(BigDecimal): BigDecimal| & 加法\\
+\verb|add(BigDecimal, MathContext): BigDecimal| & 带精度上下文的加法\\
+\verb|subtract(BigDecimal): BigDecimal| & 减法\\
+\verb|multiply(BigDecimal): BigDecimal| & 乘法\\
+\verb|divide(BigDecimal): BigDecimal| & 除法，除不尽会抛异常\\
+\verb|divide(BigDecimal, int, RoundingMode): BigDecimal| & 指定标度与舍入，推荐\\
+\verb|pow(int): BigDecimal| & 幂运算\\
+\verb|abs(): BigDecimal| & 绝对值\\
+\verb|negate(): BigDecimal| & 取相反数\\
+\verb|remainder(BigDecimal): BigDecimal| & 取余\\
+\verb|divideAndRemainder(BigDecimal): BigDecimal[]| & 一次取商与余\\
+\verb|min(BigDecimal): BigDecimal| & 较小者\\
+\verb|max(BigDecimal): BigDecimal| & 较大者\\
+\verb|signum(): int| & 返回 -1 / 0 / 1\\
+\verb|scale(): int| & 小数位数\\
+\verb|precision(): int| & 有效数字位数\\
+\verb|unscaledValue(): BigInteger| & 未缩放值\\
+\verb|round(MathContext): BigDecimal| & 按精度上下文舍入\\
+\verb|setScale(int): BigDecimal| & 设定位数，需要舍入时抛异常\\
+\verb|setScale(int, RoundingMode): BigDecimal| & 设定位数并指定舍入，推荐\\
+\verb|movePointLeft(int): BigDecimal| & 小数点左移 n 位\\
+\verb|movePointRight(int): BigDecimal| & 小数点右移 n 位\\
+\verb|stripTrailingZeros(): BigDecimal| & 去掉末尾多余的 0\\
+\verb|compareTo(BigDecimal): int| & 数值比较，忽略位数差异\\
+\verb|equals(Object): boolean| & 严格相等，位数不同会判不等\\
+\verb|toString(): String| & 转十进制字符串，输出用这个\\
+\verb|toPlainString(): String| & 转成不带指数的普通字符串，输出用这个\\
+\verb|toBigInteger(): BigInteger| & 转大整数，丢弃小数部分\\
+\verb|intValue(): int| & 截断转 int 类型，溢出会丢高位\\
+\verb|intValueExact(): int| & 精确转 int 类型，溢出抛异常\\
+\verb|longValue(): long| & 截断转 long 类型，可能丢高位\\
+\verb|longValueExact(): long| & 精确转 long 类型，溢出抛异常\\
+\verb|doubleValue(): double| & 转 double 类型，可能丢精度\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+// 精确小数：价格、比率、百分比
+const BigDecimal = Java.loadClass('java.math.BigDecimal')
+const RoundingMode = Java.loadClass('java.math.RoundingMode')
+
+const price = new BigDecimal('19.99')          // 用字符串构造，避免 double 误差
+const qty = BigDecimal.valueOf(3)              // long 转 BigDecimal 的静态工厂
+const sum = price.multiply(qty)                // 59.97，精确
+console.info('[BD] sum=' + sum.toPlainString())
+
+// 除法必须给标度与舍入模式，否则除不尽会抛异常
+const unit = sum.divide(qty, 2, RoundingMode.HALF_UP)
+console.info('[BD] unit=' + unit.toPlainString() + ' scale=' + unit.scale())
+
+// 去掉末尾多余的零，再用不带指数的普通字符串输出
+const trimmed = new BigDecimal('1.500').stripTrailingZeros()
+console.info('[BD] trimmed=' + trimmed.toPlainString())
+
+// 比较数值用 compareTo；equals 会把位数不同判为不等
+console.info('[BD] unit == price ? ' + (unit.compareTo(price) == 0))
+\end{minted}
+
+\textbf{注意}：同样不可变，所有运算都返回新对象，必须接住返回值。构造优先用字符串 \verb|new BigDecimal('19.99')|，用 double 构造会把浮点误差原样带进来。除法必须显式给标度与舍入模式，否则除不尽会抛异常；比数值用 \verb|compareTo|，别用 \verb|equals|，因为 1.0 与 1.00 会被判为不等。
+
+\bigskip
+
+\chapter{游戏数据}
+
+\section{Item}
+
+net.minecraft.world.item.Item
+
+\textbf{一句话定位}：物品的类型对象，也就是「石头」这个物品本身，不是某一堆石头。数量、耐久、NBT 都属于 ItemStack，不属于 Item。
+
+\textbf{常用方法}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{Item 的方法}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|Item.getId(Item): int| & 取物品的数字注册 id\\
+\verb|Item.byId(int): Item| & 按数字 id 取物品，旧版 getItemById 的替代\\
+\verb|Item.byBlock(Block): Item| & 取方块对应的物品\\
+\verb|asItem(): Item| & 返回自身，实现 ItemLike 接口\\
+\verb|builtInRegistryHolder(): Holder.Reference| & 取注册表 Holder，拿钥匙或查标签时用\\
+\verb|getDescriptionId(): String| & 取翻译键，例如 item 点 minecraft 点 stone\\
+\verb|getDescriptionId(ItemStack): String| & 带堆叠上下文的翻译键\\
+\verb|getDescription(): Component| & 旧版显示名，已弃用，改用 getName\\
+\verb|getName(ItemStack): Component| & 取该堆叠的显示名组件\\
+\verb|getDefaultInstance(): ItemStack| & 取默认堆叠，数量 1、无 NBT\\
+\verb|requiredFeatures(): FeatureFlagSet| & 该物品需要的实验性功能开关\\
+\verb|toString(): String| & 转为调试字符串\\
+\verb|Item.MAX_STACK_SIZE: int| & 默认最大堆叠数常量，值为 64\\
+\verb|Item.EAT_DURATION: int| & 默认进食耗时常量\\
+\verb|Item.MAX_BAR_WIDTH: int| & 耐久条默认最大宽度常量\\
+\verb|Item.BY_BLOCK: Map| & 方块到物品的映射表，供内部使用（泛型为推定）\\
+\verb|getMaxStackSize(): int| & 最大堆叠数\\
+\verb|getMaxDamage(): int| & 最大耐久值\\
+\verb|canBeDepleted(): boolean| & 是否可损坏，也就是有没有耐久\\
+\verb|isBarVisible(ItemStack): boolean| & 是否显示耐久条\\
+\verb|getBarWidth(ItemStack): int| & 耐久条宽度，单位像素\\
+\verb|getBarColor(ItemStack): int| & 耐久条颜色，ARGB 整数\\
+\verb|isEnchantable(ItemStack): boolean| & 是否可附魔\\
+\verb|getEnchantmentValue(): int| & 附魔价值\\
+\verb|isValidRepairItem(ItemStack, ItemStack): boolean| & 是否为合法修复材料\\
+\verb|isRepairable(ItemStack): boolean| & 是否可用同名物品修复，Forge 追加\\
+\verb|isFoil(ItemStack): boolean| & 是否带附魔光泽\\
+\verb|getRarity(ItemStack): Rarity| & 稀有度\\
+\verb|isComplex(): boolean| & 是否需特殊渲染与额外数据\\
+\verb|isEdible(): boolean| & 是否可食用\\
+\verb|getFoodProperties(): FoodProperties| & 食物属性，不可食时为 null\\
+\verb|isFireResistant(): boolean| & 是否防火下界合金类\\
+\verb|canFitInsideContainerItems(): boolean| & 是否允许放进容器物品，例如潜影盒\\
+\verb|getUseAnimation(ItemStack): UseAnim| & 使用动作动画类型\\
+\verb|getUseDuration(ItemStack): int| & 使用耗时，单位刻\\
+\verb|use(Level, Player, InteractionHand): InteractionResultHolder| & 右键空气时的行为\\
+\verb|useOn(UseOnContext): InteractionResult| & 右键方块时的行为\\
+\verb|useOnRelease(ItemStack): boolean| & 蓄力释放时是否触发使用\\
+\verb|finishUsingItem(ItemStack, Level, LivingEntity): ItemStack| & 进食/蓄力完成时的结算\\
+\verb|releaseUsing(ItemStack, Level, LivingEntity, int): void| & 松开右键时触发\\
+\verb|onUseTick(Level, LivingEntity, ItemStack, int): void| & 使用过程中每刻触发\\
+\verb|interactLivingEntity(ItemStack, Player, LivingEntity, InteractionHand): InteractionResult| & 对生物右键的行为\\
+\verb|canAttackBlock(BlockState, Level, BlockPos, Player): boolean| & 能否用来破坏该方块\\
+\verb|overrideStackedOnOther(ItemStack, Slot, ClickAction, Player): boolean| & 拖到别的槽位时的自定义行为\\
+\verb|overrideOtherStackedOnMe(ItemStack, ItemStack, Slot, ClickAction, Player, SlotAccess): boolean| & 别的堆叠拖到本物品上时的行为\\
+\verb|inventoryTick(ItemStack, Level, Entity, int, boolean): void| & 背包中每刻回调\\
+\verb|onCraftedBy(ItemStack, Level, Player): void| & 被合成出来时的回调\\
+\verb|onDestroyed(ItemEntity): void| & 掉落实体销毁时的回调\\
+\verb|verifyTagAfterLoad(CompoundTag): void| & NBT 载入后的校验回调\\
+\verb|getDestroySpeed(ItemStack, BlockState): float| & 挖掘该方块的速度倍率\\
+\verb|isCorrectToolForDrops(BlockState): boolean| & 是否算正确工具，影响掉落\\
+\verb|mineBlock(ItemStack, Level, BlockState, BlockPos, LivingEntity): boolean| & 挖掉方块后的回调\\
+\verb|hurtEnemy(ItemStack, LivingEntity, LivingEntity): boolean| & 命中敌人后的回调\\
+\verb|getDefaultAttributeModifiers(EquipmentSlot): Multimap| & 默认属性修饰符，攻速与攻击力（泛型为推定）\\
+\verb|canBeHurtBy(DamageSource): boolean| & 该物品是否会被此伤害来源损伤\\
+\verb|appendHoverText(ItemStack, Level, List, TooltipFlag): void| & 追加物品提示文本（泛型为推定）\\
+\verb|getTooltipImage(ItemStack): Optional| & 提示里的自定义图片，例如地图（泛型为推定）\\
+\verb|getDrinkingSound(): SoundEvent| & 喝的声音\\
+\verb|getEatingSound(): SoundEvent| & 吃的声音\\
+\verb|getCraftingRemainingItem(): Item| & 合成后剩余的物品，例如桶\\
+\verb|hasCraftingRemainingItem(): boolean| & 是否有合成剩余物\\
+\verb|shouldOverrideMultiplayerNbt(): boolean| & 是否覆盖多人同步的 NBT\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+// 读物品属性
+// KubeJS 全局 Item 是包装器，Item.getItem 返回 MC 的 Item 实例
+const item = Item.getItem('minecraft:diamond_pickaxe')
+
+console.info('[ITEM] id=' + item.getId())                 // KubeJS 追加：字符串注册名
+console.info('[ITEM] descId=' + item.getDescriptionId())  // MC：翻译键
+console.info('[ITEM] maxStack=' + item.getMaxStackSize())
+console.info('[ITEM] maxDamage=' + item.getMaxDamage())
+console.info('[ITEM] depletable=' + item.canBeDepleted())
+console.info('[ITEM] enchantValue=' + item.getEnchantmentValue())
+console.info('[ITEM] fireResistant=' + item.isFireResistant())
+console.info('[ITEM] rarity=' + item.getRarity(item.getDefaultInstance()))
+
+// MC 的静态成员要经 Java.loadClass 拿，全局 Item 上没有 byId
+const ItemClass = Java.loadClass('net.minecraft.world.item.Item')
+console.info('[ITEM] numericId=' + ItemClass.getId(item))
+\end{minted}
+
+\textbf{注意}：KubeJS 的全局 \verb|Item| 是包装器，会遮蔽 MC 的类；要调 MC 的静态成员（例如 \verb|Item.byId|）必须先 \verb|Java.loadClass('net.minecraft.world.item.Item')|。\verb|Item.getId(Item)| 是 MC 的静态方法、返回数字注册 id；KubeJS 追加的 \verb|getId()| 是实例方法、返回字符串注册名，脚本里 \verb|item.getId()| 走的是后者。\verb|new Item| 不要用，物品注册必须走 Forge 的注册事件；表格里标了（静态）以外的成员基本都是实例方法。
+
+\bigskip
+
+\section{Block}
+
+net.minecraft.world.level.block.Block
+
+\textbf{一句话定位}：方块的类型对象，也就是「橡木原木」这个方块本身。它给出的是 id、掉落、形状、红石、回调这类「这一类方块共有」的行为；带坐标的操作在 KubeJS 里通常走 BlockContainerJS。
+
+\textbf{常用方法}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{Block 的方法}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|Block.getId(BlockState): int| & 取方块状态在注册表里的数字 id\\
+\verb|Block.stateById(int): BlockState| & 按数字 id 取方块状态\\
+\verb|Block.byItem(Item): Block| & 取物品对应的方块\\
+\verb|defaultBlockState(): BlockState| & 取默认方块状态\\
+\verb|getStateDefinition(): StateDefinition| & 取状态定义，含属性表\\
+\verb|getName(): MutableComponent| & 取显示名组件\\
+\verb|getDescriptionId(): String| & 取翻译键，例如 item 点 minecraft 点 stone\\
+\verb|asItem(): Item| & 取对应的物品\\
+\verb|builtInRegistryHolder(): Holder.Reference| & 取注册表 Holder，拿钥匙或查标签时用\\
+\verb|hasDynamicShape(): boolean| & 形状是否随状态变化\\
+\verb|Block.BLOCK_STATE_REGISTRY: IdMapper| & 状态注册表映射（泛型为推定）\\
+\verb|Block.INDESTRUCTIBLE: float| & 硬度常量 -1，表示不可破坏\\
+\verb|Block.INSTANT: float| & 硬度常量 0\\
+\verb|Block.UPDATE_*| & setBlock 用的更新标志位，例如 UPDATE ALL 与 UPDATE CLIENTS\\
+\verb|Block.box(double, double, double, double, double, double): VoxelShape| & 造一个碰撞箱，最常用\\
+\verb|getShape(BlockState, BlockGetter, BlockPos, CollisionContext): VoxelShape| & 取轮廓形状（父类）\\
+\verb|getCollisionShape(BlockState, BlockGetter, BlockPos, CollisionContext): VoxelShape| & 取碰撞形状（父类）\\
+\verb|getVisualShape(BlockState, BlockGetter, BlockPos, CollisionContext): VoxelShape| & 取视觉形状（父类）\\
+\verb|getOcclusionShape(BlockState, BlockGetter, BlockPos): VoxelShape| & 取遮挡形状（父类）\\
+\verb|Block.isFaceFull(VoxelShape, Direction): boolean| & 该面是否完全占满\\
+\verb|Block.isShapeFullBlock(VoxelShape): boolean| & 形状是否为整方块\\
+\verb|isCollisionShapeFullBlock(BlockState, BlockGetter, BlockPos): boolean| & 碰撞形状是否整方块（父类）\\
+\verb|Block.canSupportRigidBlock(BlockGetter, BlockPos): boolean| & 能否作为硬质支撑面\\
+\verb|getLightBlock(BlockState, BlockGetter, BlockPos): int| & 阻挡光照的强度（父类）\\
+\verb|propagatesSkylightDown(BlockState, BlockGetter, BlockPos): boolean| & 是否向下透天光\\
+\verb|Block.getDrops(BlockState, ServerLevel, BlockPos, BlockEntity): List| & 取该状态的掉落物（泛型为推定）\\
+\verb|Block.getDrops(BlockState, ServerLevel, BlockPos, BlockEntity, Entity, ItemStack): List| & 带工具与实体的掉落物（泛型为推定）\\
+\verb|Block.dropResources(BlockState, LevelAccessor, BlockPos, BlockEntity): void| & 掉落资源，带方块实体\\
+\verb|Block.dropResources(BlockState, Level, BlockPos, BlockEntity, Entity, ItemStack): void| & 带工具与实体的掉落\\
+\verb|Block.popResource(Level, BlockPos, ItemStack): void| & 弹出物品实体\\
+\verb|Block.popExperience(ServerLevel, BlockPos, int): void| & 掉落经验\\
+\verb|destroy(LevelAccessor, BlockPos, BlockState): void| & 销毁方块，含掉落\\
+\verb|playerDestroy(Level, Player, BlockPos, BlockState, BlockEntity, ItemStack): void| & 玩家破坏后的回调\\
+\verb|getCloneItemStack(BlockGetter, BlockPos, BlockState): ItemStack| & 中键取方块给的物品\\
+\verb|getExplosionResistance(): float| & 爆炸抗性\\
+\verb|dropFromExplosion(Explosion): boolean| & 是否被爆炸掉落\\
+\verb|getStateForPlacement(BlockPlaceContext): BlockState| & 放置时决定初始状态\\
+\verb|setPlacedBy(Level, BlockPos, BlockState, LivingEntity, ItemStack): void| & 放置完成后的回调\\
+\verb|updateShape(BlockState, Direction, BlockState, LevelAccessor, BlockPos, BlockPos): BlockState| & 邻居变化时重算自身状态（父类）\\
+\verb|Block.updateOrDestroy(BlockState, BlockState, LevelAccessor, BlockPos, int): void| & 更新或销毁方块\\
+\verb|neighborChanged(BlockState, Level, BlockPos, Block, BlockPos, boolean): void| & 邻居变化回调（父类）\\
+\verb|onPlace(BlockState, Level, BlockPos, BlockState, boolean): void| & 被放置时回调（父类）\\
+\verb|onRemove(BlockState, Level, BlockPos, BlockState, boolean): void| & 被移除时回调（父类）\\
+\verb|tick(BlockState, ServerLevel, BlockPos, RandomSource): void| & 计划刻回调（父类）\\
+\verb|randomTick(BlockState, ServerLevel, BlockPos, RandomSource): void| & 随机刻回调（父类）\\
+\verb|isRandomlyTicking(BlockState): boolean| & 是否接收随机刻\\
+\verb|use(BlockState, Level, BlockPos, Player, InteractionHand, BlockHitResult): InteractionResult| & 右键交互\\
+\verb|attack(BlockState, Level, BlockPos, Player): void| & 左键点击回调\\
+\verb|triggerEvent(BlockState, Level, BlockPos, int, int): boolean| & 方块事件，例如活塞与箱子开合（父类）\\
+\verb|isSignalSource(BlockState): boolean| & 是否输出红石信号\\
+\verb|getSignal(BlockState, BlockGetter, BlockPos, Direction): int| & 取输出信号强度（父类）\\
+\verb|getAnalogOutputSignal(BlockState, Level, BlockPos): int| & 比较器输出强度（父类）\\
+\verb|getMenuProvider(BlockState, Level, BlockPos): MenuProvider| & 取容器界面（父类）\\
+\verb|canBeReplaced(BlockState, BlockPlaceContext): boolean| & 能否被右键放置替换（父类）\\
+\verb|canSurvive(BlockState, LevelReader, BlockPos): boolean| & 能否存活，不满足则掉落（父类）\\
+\verb|entityInside(BlockState, Level, BlockPos, Entity): void| & 实体在方块内回调（父类）\\
+\verb|fallOn(Level, BlockState, BlockPos, Entity, float): void| & 实体落到方块上回调\\
+\verb|getFriction(): float| & 摩擦系数，默认 0.6\\
+\verb|canSustainPlant(BlockState, BlockGetter, BlockPos, Direction, IPlantable): boolean| & 能否支撑植物，Forge 追加\\
+\verb|getId(): String| & 取注册名，例如 minecraft 与 oak log\\
+\verb|getIdLocation(): ResourceLocation| & 取注册名对象\\
+\verb|getMod(): String| & 取所属 mod id\\
+\verb|getTypeData(): CompoundTag| & 取脚本用的附加数据\\
+\verb|getBlockStates(): List| & 取所有方块状态（泛型为推定）\\
+\verb|setBlockBuilder(BlockBuilder): void| & 回写 BlockBuilder\\
+\verb|setRandomTickCallback(Consumer): void| & 设置随机刻回调\\
+\verb|setLightEmission(int): void| & 设置发光等级\\
+\verb|setDestroySpeed(float): void| & 设置破坏速度\\
+\verb|setExplosionResistance(float): void| & 设置爆炸抗性\\
+\verb|setSoundType(SoundType): void| & 设置音效组\\
+\verb|setNameKey(String): void| & 设置名称翻译键\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+// 读方块属性
+// KubeJS 全局 Block 是包装器，Block.getBlock 返回 MC 的 Block 实例
+const block = Block.getBlock('minecraft:oak_log')
+
+console.info('[BLOCK] id=' + block.getId())                          // KubeJS 追加：字符串注册名
+console.info('[BLOCK] descId=' + block.getDescriptionId())           // MC：翻译键
+console.info('[BLOCK] friction=' + block.getFriction())
+console.info('[BLOCK] resistance=' + block.getExplosionResistance())
+console.info('[BLOCK] dynamicShape=' + block.hasDynamicShape())
+
+const defaultState = block.defaultBlockState()                       // MC 的 BlockState
+console.info('[BLOCK] state=' + defaultState)
+console.info('[BLOCK] states=' + block.getBlockStates().size())      // KubeJS 追加
+
+const item = block.asItem()                                          // MC 的 Item
+console.info('[BLOCK] item=' + item.getId())
+\end{minted}
+
+\textbf{注意}：KubeJS 的全局 \verb|Block| 同样是包装器，MC 的静态方法要经 \verb|Java.loadClass('net.minecraft.world.level.block.Block')| 才拿得到。\verb|getId| 有两个来源：MC 静态的 \verb|Block.getId(BlockState)| 返回数字 id，KubeJS 追加的 \verb|getId()| 返回字符串注册名。表格里标了（父类）的成员定义在 BlockBehaviour 上；KubeJS 追加的 \verb|set| 方法都是 \mintinline{java}{void}，供注册阶段配置用。
+
+\bigskip
+
+\section{Entity}
+
+net.minecraft.world.entity.Entity
+
+\textbf{一句话定位}：一切实体（生物、玩家、掉落物、矿车）的基类。位置、朝向、动量、碰撞箱、骑乘、NBT 读写这些通用能力都在这里。
+
+\textbf{常用方法}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{Entity 的方法}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|getType(): EntityType| & 取实体类型与 KubeJS 版同名，见下文警告\\
+\verb|getUUID(): UUID| & 取 UUID\\
+\verb|getStringUUID(): String| & 取 UUID 字符串\\
+\verb|getName(): Component| & 取显示名组件\\
+\verb|getDisplayName(): Component| & 取带队伍修饰的显示名\\
+\verb|getCustomName(): Component| & 取自定义名未设时为 null\\
+\verb|setCustomName(Component): void| & 设置自定义名\\
+\verb|getTags(): Set| & 取实体标签集合（泛型为推定）\\
+\verb|addTag(String): boolean| & 添加标签\\
+\verb|position(): Vec3| & 取精确坐标\\
+\verb|blockPosition(): BlockPos| & 取所在方块坐标\\
+\verb|getX(): double| & 取 X 坐标\\
+\verb|getY(): double| & 取 Y 坐标\\
+\verb|getZ(): double| & 取 Z 坐标\\
+\verb|getBlockX(): int| & 取方块坐标 X 分量\\
+\verb|getBlockY(): int| & 取方块坐标 Y 分量\\
+\verb|getBlockZ(): int| & 取方块坐标 Z 分量\\
+\verb|getEyePosition(): Vec3| & 取眼睛位置\\
+\verb|getYRot(): float| & 取水平朝向，偏航角\\
+\verb|setYRot(float): void| & 设置水平朝向（偏航角）\\
+\verb|getBoundingBox(): AABB| & 取碰撞箱\\
+\verb|distanceTo(Entity): float| & 到另一实体的距离\\
+\verb|setPos(double, double, double): void| & 直接设坐标\\
+\verb|teleportTo(double, double, double): void| & 同维度传送\\
+\verb|teleportTo(ServerLevel, double, double, double, Set, float, float): boolean| & 跨维度传送（泛型为推定）\\
+\verb|getDeltaMovement(): Vec3| & 取动量速度\\
+\verb|setDeltaMovement(Vec3): void| & 设置动量\\
+\verb|setDeltaMovement(double, double, double): void| & 直接设三分量\\
+\verb|move(MoverType, Vec3): void| & 按类型移动一步，含碰撞\\
+\verb|onGround(): boolean| & 是否站在地面上\\
+\verb|isOnFire(): boolean| & 是否着火\\
+\verb|setSecondsOnFire(int): void| & 点燃指定秒数\\
+\verb|isInWater(): boolean| & 是否在水中\\
+\verb|isInLava(): boolean| & 是否在岩浆中\\
+\verb|fallDistance: float| & 已下落高度，改它可免摔伤\\
+\verb|tickCount: int| & 已存活刻数\\
+\verb|horizontalCollision: boolean| & 本刻是否水平碰撞\\
+\verb|xo: double| & 上一刻 X 坐标\\
+\verb|yo: double| & 上一刻 Y 坐标\\
+\verb|zo: double| & 上一刻 Z 坐标\\
+\verb|isAlive(): boolean| & 是否存活\\
+\verb|isRemoved(): boolean| & 是否已被移除\\
+\verb|discard(): void| & 直接移除，不掉落\\
+\verb|kill(): void| & 杀死，会走死亡流程\\
+\verb|remove(Entity.RemovalReason): void| & 按原因移除\\
+\verb|isSpectator(): boolean| & 是否旁观者\\
+\verb|isSprinting(): boolean| & 取疾跑状态\\
+\verb|setSprinting(boolean): void| & 设置疾跑状态\\
+\verb|setInvisible(boolean): void| & 设置隐身\\
+\verb|setInvulnerable(boolean): void| & 设置免疫伤害\\
+\verb|isPassenger(): boolean| & 是否在骑乘\\
+\verb|isVehicle(): boolean| & 是否被骑乘\\
+\verb|startRiding(Entity): boolean| & 开始骑乘\\
+\verb|stopRiding(): void| & 停止骑乘\\
+\verb|ejectPassengers(): void| & 弹出所有乘客\\
+\verb|getPassengers(): List| & 取乘客列表（泛型为推定）\\
+\verb|getVehicle(): Entity| & 取所骑的载具\\
+\verb|interact(Player, InteractionHand): InteractionResult| & 玩家右键交互\\
+\verb|hurt(DamageSource, float): boolean| & 造成伤害\\
+\verb|isInvulnerableTo(DamageSource): boolean| & 是否免疫该伤害来源\\
+\verb|getPickResult(): ItemStack| & 中键选取给的物品\\
+\verb|spawnAtLocation(ItemStack): ItemEntity| & 在脚下掉落物品\\
+\verb|spawnAtLocation(ItemStack, float): ItemEntity| & 带向上初速的掉落\\
+\verb|changeDimension(ServerLevel): Entity| & 换维度\\
+\verb|saveWithoutId(CompoundTag): CompoundTag| & 写入 NBT，不含 id\\
+\verb|load(CompoundTag): void| & 从 NBT 读取\\
+\verb|getPersistentData(): CompoundTag| & 取持久化数据，Forge 追加\\
+\verb|getLevel(): Level| & 取所在世界\\
+\verb|getBlock(): BlockContainerJS| & 取所在位置的方块容器\\
+\verb|getNbt(): CompoundTag| & 取 NBT\\
+\verb|setNbt(CompoundTag): void| & 写 NBT\\
+\verb|tell(Component): void| & 给玩家发消息\\
+\verb|runCommand(String): int| & 以该实体身份执行命令\\
+\verb|getPassengers(): EntityArrayList| & 取乘客列表，KubeJS 包装类型\\
+\verb|getDistance(double, double, double): double| & 到坐标的距离\\
+\verb|isPlayer(): boolean| & 是否玩家\\
+\verb|teleportTo(ResourceLocation, double, double, double, float, float): void| & 传送到指定维度\\
+\verb|spawn(): void| & 把该实体生成到世界里\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+// 实体事件里读和改实体
+EntityEvents.hurt(event => {
+  const e = event.entity                      // LivingEntity，是 Entity 的子类
+
+  console.info('[ENTITY] uuid=' + e.getStringUUID())
+  console.info('[ENTITY] pos=' + e.getX() + ',' + e.getY() + ',' + e.getZ())
+  console.info('[ENTITY] blockPos=' + e.getBlockX() + ',' + e.getBlockY() + ',' + e.getBlockZ())
+  console.info('[ENTITY] alive=' + e.isAlive() + ' onGround=' + e.onGround())
+  console.info('[ENTITY] ticks=' + e.tickCount)          // 公共字段，直接读
+  console.info('[ENTITY] fallDistance=' + e.fallDistance)
+
+  // KubeJS 追加：取脚下位置的方块容器
+  const below = e.getBlock()                             // BlockContainerJS
+  console.info('[ENTITY] standingOn=' + below.getId())
+
+  // 清掉动量，再向上挪一格
+  e.setDeltaMovement(0, 0, 0)
+  e.teleportTo(e.getX(), e.getY() + 1, e.getZ())
+
+  // 用碰撞箱外扩 4 格做范围判定
+  const reach = e.getBoundingBox().inflate(4)            // AABB
+  console.info('[ENTITY] reachX=' + reach.getXsize())
+})
+\end{minted}
+
+\textbf{注意}：MC 的 \verb|getType()| 返回 EntityType，KubeJS 追加的同名同参版本返回 String，Rhino 可能报参数类型歧义；\verb|getName| 与 \verb|getDisplayName| 与 \verb|getPassengers| 也有同样的重名风险，用之前建议先跑探针脚本实测。\verb|getHealth| 与 \verb|getMaxHealth| 与 \verb|setHealth| 属于子类 LivingEntity，不在 Entity 上。\verb|tickCount| 与 \verb|fallDistance| 这些公共字段可以直接读，但能不能给它们赋值未实测。
+
+\bigskip
+
+\section{AABB}
+
+net.minecraft.world.phys.AABB
+
+\textbf{一句话定位}：轴对齐包围盒，用 minX 与 minY 与 minZ 与 maxX 与 maxY 与 maxZ 六个 double 描述一个长方体。实体碰撞箱、区域判定、射线裁剪都用它。
+
+\textbf{常用方法}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{AABB 的方法}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|minX: double| & 最小 X\\
+\verb|minY: double| & 最小 Y\\
+\verb|minZ: double| & 最小 Z\\
+\verb|maxX: double| & 最大 X\\
+\verb|maxY: double| & 最大 Y\\
+\verb|maxZ: double| & 最大 Z\\
+\verb|new AABB(double, double, double, double, double, double): AABB| & 用两组坐标构造\\
+\verb|new AABB(Vec3, Vec3): AABB| & 用两个点构造\\
+\verb|new AABB(BlockPos): AABB| & 用单个方块坐标构造\\
+\verb|new AABB(BlockPos, BlockPos): AABB| & 用两个方块坐标构造\\
+\verb|AABB.of(BoundingBox): AABB| & 由结构包围盒转换\\
+\verb|AABB.ofSize(Vec3, double, double, double): AABB| & 以中心点+三边尺寸构造\\
+\verb|AABB.unitCubeFromLowerCorner(Vec3): AABB| & 由最小角构造 1×1×1 立方\\
+\verb|move(double, double, double): AABB| & 平移，返回新盒\\
+\verb|move(Vec3): AABB| & 用向量平移\\
+\verb|move(BlockPos): AABB| & 平移到方块坐标\\
+\verb|expandTowards(double, double, double): AABB| & 向正方向扩张\\
+\verb|expandTowards(Vec3): AABB| & 用向量扩张\\
+\verb|inflate(double): AABB| & 六面各外扩 n\\
+\verb|inflate(double, double, double): AABB| & 三轴分别外扩\\
+\verb|deflate(double): AABB| & 六面各内缩 n\\
+\verb|deflate(double, double, double): AABB| & 三轴分别内缩\\
+\verb|contract(double, double, double): AABB| & 向中心收缩\\
+\verb|intersect(AABB): AABB| & 取两盒的相交盒\\
+\verb|minmax(AABB): AABB| & 取能包住两盒的最小盒\\
+\verb|setMinX(double): AABB| & 改最小 X，返回自身\\
+\verb|setMinY(double): AABB| & 改最小 Y，返回自身\\
+\verb|setMinZ(double): AABB| & 改最小 Z，返回自身\\
+\verb|setMaxX(double): AABB| & 改最大 X，返回自身\\
+\verb|setMaxY(double): AABB| & 改最大 Y，返回自身\\
+\verb|setMaxZ(double): AABB| & 改最大 Z，返回自身\\
+\verb|intersects(AABB): boolean| & 两盒是否相交\\
+\verb|intersects(double, double, double, double, double, double): boolean| & 是否与给定坐标范围相交\\
+\verb|intersects(Vec3, Vec3): boolean| & 是否与给定线段相交\\
+\verb|contains(Vec3): boolean| & 是否包含该点\\
+\verb|contains(double, double, double): boolean| & 是否包含该坐标\\
+\verb|hasNaN(): boolean| & 坐标里是否出现 NaN\\
+\verb|equals(Object): boolean| & 六个数是否完全相等\\
+\verb|hashCode(): int| & 哈希值\\
+\verb|getSize(): double| & 平均边长，三边均值\\
+\verb|getXsize(): double| & X 方向长度\\
+\verb|getYsize(): double| & Y 方向长度\\
+\verb|getZsize(): double| & Z 方向长度\\
+\verb|getCenter(): Vec3| & 取中心点\\
+\verb|min(Direction.Axis): double| & 取某轴最小值\\
+\verb|max(Direction.Axis): double| & 取某轴最大值\\
+\verb|distanceToSqr(Vec3): double| & 到点的距离平方，盒外才非零\\
+\verb|clip(Vec3, Vec3): Optional| & 与线段求交，返回交点（泛型为推定）\\
+\verb|AABB.clip(Iterable, Vec3, Vec3, BlockPos): BlockHitResult| & 与一组方块盒求交（泛型为推定）\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+// 用包围盒做范围判定
+const AABB = Java.loadClass('net.minecraft.world.phys.AABB')
+
+// 六个 double：minX, minY, minZ, maxX, maxY, maxZ
+const box = new AABB(0, 64, 0, 1, 65, 1)
+console.info('[AABB] size=' + box.getSize())
+console.info('[AABB] center=' + box.getCenter())        // Vec3
+console.info('[AABB] y=' + box.minY + '..' + box.maxY)  // 公共字段可以直接读
+
+// 变换返回新对象，原盒不变
+const big = box.inflate(2)
+console.info('[AABB] big.maxX=' + big.maxX)
+
+// 判定：包含某点、与另一盒相交
+console.info('[AABB] contains=' + box.contains(0.5, 64.5, 0.5))
+console.info('[AABB] hit=' + big.intersects(box))
+
+// setMaxY 这类方法是原地修改并返回自身
+const grown = new AABB(0, 0, 0, 1, 1, 1).setMaxY(5)
+console.info('[AABB] grown.maxY=' + grown.maxY)
+\end{minted}
+
+\textbf{注意}：六个公共字段是 \mintinline{java}{final}，不能直接赋值，\verb|box.minX = 5| 会失败；要改就用 \verb|setMinX(5)| 这类方法或者另造一个盒子。\verb|move| 与 \verb|inflate| 与 \verb|deflate| 这些变换方法返回新对象，原盒不变；\verb|setMinX| 到 \verb|setMaxZ| 这一组是原地修改并返回自身。\verb|clip| 返回的是 Optional 而且需要构造 Vec3 参数，这一条未实测，示例里刻意避开了它。
+
+\bigskip
+
+\chapter{数据处理}
+
+\section{JsonIO}
+
+dev.latvian.mods.kubejs.util.JsonIO
+
+\textbf{一句话定位}：KubeJS 自带的 JSON 读写工具，把 JSON 文件的读写与 JS 对象的互转包成一行。
+
+\textbf{常用方法}：
+
+{\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\begin{longtable}{@{}p{0.6\linewidth}p{0.4\linewidth}@{}}
+\caption{JsonIO 的方法}\\
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endfirsthead
+\hline
+\heiti\large{方法} & \heiti\large{作用} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\verb|JsonIO.read(Path): Map| & 读 JSON 文件并转成可索引的 Map（泛型为推定）\\
+\verb|JsonIO.readJson(Path): JsonElement| & 读文件，返回原始 JsonElement\\
+\verb|JsonIO.readString(Path): String| & 读文件为字符串\\
+\verb|JsonIO.write(Path, JsonObject): void| & 把对象写回 JSON 文件\\
+\verb|JsonIO.parse(String): Object| & 解析 JSON 字符串为 JS 对象\\
+\verb|JsonIO.parseRaw(String): JsonElement| & 解析 JSON 字符串，返回原始元素\\
+\verb|JsonIO.toString(JsonElement): String| & 元素转紧凑 JSON 字符串\\
+\verb|JsonIO.toPrettyString(JsonElement): String| & 元素转带缩进的 JSON 字符串\\
+\verb|JsonIO.toObject(JsonElement): Object| & 元素转 JS 对象\\
+\verb|JsonIO.toPrimitive(JsonElement): Object| & 元素转基本类型值\\
+\verb|JsonIO.toArray(JsonElement): JsonArray| & 元素转 JsonArray\\
+\verb|JsonIO.of(Object): JsonElement| & JS 值转 JsonElement（泛型为推定）\\
+\verb|JsonIO.primitiveOf(Object): JsonPrimitive| & JS 值转 JsonPrimitive\\
+\verb|JsonIO.copy(JsonElement): JsonElement| & 深拷贝元素（泛型为推定）\\
+\verb|JsonIO.writeJsonHash(DataOutputStream, JsonElement): void| & 把元素写到数据流，用途从签名无法确定\\
+\verb|JsonIO.getJsonHashBytes(JsonElement): byte[]| & 取元素的哈希字节，用途从签名无法确定\\
+\verb|JsonIO.getJsonHashString(JsonElement): String| & 取元素的哈希字符串，用途从签名无法确定\\
+\verb|JsonIO.GSON: Gson| & 底层 Gson 实例，需要高级用法时用\\
+\end{longtable}}
+
+\textbf{用法示例}：
+
+\begin{minted}{js}
+// 玩家数据持久化
+// 路径相对实例或服务器工作目录，传字符串会被转成 Path
+let data = JsonIO.read('kubejs/mydata.json')   // 返回 Map，可以当普通对象索引
+if (data == null) {
+  data = { players: {} }                       // 文件还不存在时兜底
+}
+
+PlayerEvents.loggedIn(event => {
+  const name = event.player.getScoreboardName()
+  data.players[name] = (data.players[name] || 0) + 1
+  JsonIO.write('kubejs/mydata.json', data)     // 写回文件
+  console.info('[JSON] ' + name + ' count=' + data.players[name])
+})
+
+// 字符串与对象互转
+const text = JsonIO.toPrettyString(JsonIO.of({ a: 1 }))
+console.info('[JSON] pretty: ' + text)
+console.info('[JSON] a=' + JsonIO.parse(text).a)
+\end{minted}
+
+\textbf{注意}：全部方法都是静态方法，不要 \verb|new JsonIO|，直接 \verb|JsonIO.read| 与 \verb|JsonIO.write| 这样调。路径参数声明是 \verb|java.nio.file.Path|，传字符串会被自动转换；本整合包的 \verb|Dig_limits.js| 就是 \verb|JsonIO.read('Dig_limits.json')|，实例根目录下真的生成了对应文件。文件不存在时请自行判空，\verb|read| 究竟返回 null 还是空 Map 未实测；写入的方法声明要 JsonObject，传 JS 对象字面量能自动转换。两个哈希方法只能按名字写成中性说明，用途无法从签名确定。
+
+\bigskip

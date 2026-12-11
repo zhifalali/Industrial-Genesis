@@ -1,0 +1,155 @@
+﻿ArchEvents/handleClient ;; class=ProxyEventJS (third-party) ;; types=CLIENT ;; methods=17
+ArchEvents/handleServer ;; class=ProxyEventJS (third-party) ;; types=SERVER ;; methods=17
+ArchEvents/handleStartup ;; class=ProxyEventJS (third-party) ;; types=STARTUP ;; methods=17
+ArchEvents/registry ;; class=ArchEventRegisterEventJS (third-party) ;; types=STARTUP ;; methods=7
+BlockEvents/broken ;; class=BlockBrokenEventJS ;; types=SERVER,CLIENT ;; methods=16
+BlockEvents/detectorChanged ;; class=DetectorBlockEventJS ;; types=SERVER,CLIENT ;; methods=11
+BlockEvents/detectorPowered ;; class=DetectorBlockEventJS ;; types=SERVER,CLIENT ;; methods=11
+BlockEvents/detectorUnpowered ;; class=DetectorBlockEventJS ;; types=SERVER,CLIENT ;; methods=11
+BlockEvents/farmlandTrampled ;; class=FarmlandTrampledEventJS ;; types=SERVER,CLIENT ;; methods=12
+BlockEvents/leftClicked ;; class=BlockLeftClickedEventJS ;; types=SERVER,CLIENT ;; methods=16
+BlockEvents/modification ;; class=BlockModificationEventJS ;; types=STARTUP ;; methods=7
+BlockEvents/placed ;; class=BlockPlacedEventJS ;; types=SERVER,CLIENT ;; methods=11
+BlockEvents/rightClicked ;; class=BlockRightClickedEventJS ;; types=SERVER,CLIENT ;; methods=17
+CDGEvents/lighterSkins ;; class=LighterSkinsEventJS (third-party) ;; types=CLIENT ;; methods=15
+CDGEvents/molds ;; class=MoldEventJS (third-party) ;; types=STARTUP ;; methods=7
+CDGEvents/oilAmount ;; class=GetChunkOilAmountEventJS (third-party) ;; types=SERVER ;; methods=6
+CEncasedEvents/registerSets ;; class=RegisterSetsEvent (third-party) ;; types=STARTUP ;; methods=9
+ClientEvents/atlasSpriteRegistry ;; class=AtlasSpriteRegistryEventJS ;; types=CLIENT ;; methods=7
+ClientEvents/highPriorityAssets ;; class=GenerateClientAssetsEventJS ;; types=CLIENT ;; methods=14
+ClientEvents/init ;; class=ClientInitEventJS ;; types=STARTUP ;; methods=16
+ClientEvents/lang ;; class=LangEventJS ;; types=CLIENT ;; methods=14
+ClientEvents/leftDebugInfo ;; class=DebugInfoEventJS ;; types=CLIENT ;; methods=15
+ClientEvents/loggedIn ;; class=ClientEventJS ;; types=CLIENT ;; methods=13
+ClientEvents/loggedOut ;; class=ClientEventJS ;; types=CLIENT ;; methods=13
+ClientEvents/painterUpdated ;; class=ClientEventJS ;; types=CLIENT ;; methods=13
+ClientEvents/paintScreen ;; class=PaintScreenEventJS ;; types=CLIENT ;; methods=46
+ClientEvents/rightDebugInfo ;; class=DebugInfoEventJS ;; types=CLIENT ;; methods=15
+ClientEvents/tick ;; class=ClientEventJS ;; types=CLIENT ;; methods=13
+CommonAddedEvents/entityEnterChunk ;; class=EntityEnterChunkEventJS (third-party) ;; types=SERVER ;; methods=17
+CommonAddedEvents/entityTame ;; class=EntityTameEventJS (third-party) ;; types=SERVER ;; methods=15
+CommonAddedEvents/playerChangeDimension ;; class=PlayerChangeDimensionEventJS (third-party) ;; types=SERVER ;; methods=18
+CommonAddedEvents/playerClone ;; class=PlayerCloneEventJS (third-party) ;; types=SERVER ;; methods=20
+CommonAddedEvents/playerRespawn ;; class=PlayerRespawnEventJS (third-party) ;; types=SERVER ;; methods=18
+CreateEvents/boilerHeatHandler ;; class=BoilerHeaterHandlerEvent ;; types=STARTUP ;; methods=8
+CreateEvents/pipeFluidEffect ;; class=SpecialFluidHandlerEvent ;; types=STARTUP ;; methods=7
+CreateEvents/spoutHandler ;; class=SpecialSpoutHandlerEvent ;; types=STARTUP ;; methods=7
+EntityEvents/checkSpawn ;; class=CheckLivingEntitySpawnEventJS ;; types=SERVER,CLIENT ;; methods=13
+EntityEvents/death ;; class=LivingEntityDeathEventJS ;; types=SERVER,CLIENT ;; methods=11
+EntityEvents/drops ;; class=LivingEntityDropsEventJS ;; types=SERVER,CLIENT ;; methods=16
+EntityEvents/hurt ;; class=LivingEntityHurtEventJS ;; types=SERVER,CLIENT ;; methods=12
+EntityEvents/spawned ;; class=EntitySpawnedEventJS ;; types=SERVER,CLIENT ;; methods=10
+GTCEuServerEvents/bedrockOreVeins ;; class=GTBedrockOreVeinEventJS (third-party) ;; types=SERVER ;; methods=9
+GTCEuServerEvents/fluidVeins ;; class=GTFluidVeinEventJS (third-party) ;; types=SERVER ;; methods=9
+GTCEuServerEvents/oreVeins ;; class=GTOreVeinEventJS (third-party) ;; types=SERVER ;; methods=12
+GTCEuServerEvents/registerCapes ;; class=RegisterCapesEventJS (third-party) ;; types=SERVER ;; methods=9
+GTCEuStartupEvents/craftingComponents ;; class=CraftingComponentsEventJS (third-party) ;; types=STARTUP ;; methods=21
+GTCEuStartupEvents/materialModification ;; class=MaterialModificationEventJS (third-party) ;; types=STARTUP ;; methods=6
+GTCEuStartupEvents/registry ;; class=GTRegistryEventJS (third-party) ;; types=STARTUP ;; methods=8
+ItemEvents/armorTierRegistry ;; class=ItemArmorTierRegistryEventJS ;; types=STARTUP ;; methods=8
+ItemEvents/canPickUp ;; class=ItemPickedUpEventJS ;; types=SERVER,CLIENT ;; methods=15
+ItemEvents/crafted ;; class=ItemCraftedEventJS ;; types=SERVER,CLIENT ;; methods=15
+ItemEvents/destroyed ;; class=ItemDestroyedEventJS ;; types=SERVER,CLIENT ;; methods=15
+ItemEvents/dropped ;; class=ItemDroppedEventJS ;; types=SERVER,CLIENT ;; methods=15
+ItemEvents/entityInteracted ;; class=ItemEntityInteractedEventJS ;; types=SERVER,CLIENT ;; methods=16
+ItemEvents/firstLeftClicked ;; class=ItemClickedEventJS ;; types=SERVER,CLIENT ;; methods=16
+ItemEvents/firstRightClicked ;; class=ItemClickedEventJS ;; types=SERVER,CLIENT ;; methods=16
+ItemEvents/foodEaten ;; class=FoodEatenEventJS ;; types=SERVER,CLIENT ;; methods=11
+ItemEvents/modelProperties ;; class=ItemModelPropertiesEventJS ;; types=STARTUP ;; methods=8
+ItemEvents/modification ;; class=ItemModificationEventJS ;; types=STARTUP ;; methods=7
+ItemEvents/pickedUp ;; class=ItemPickedUpEventJS ;; types=SERVER,CLIENT ;; methods=15
+ItemEvents/rightClicked ;; class=ItemClickedEventJS ;; types=SERVER,CLIENT ;; methods=16
+ItemEvents/smelted ;; class=ItemSmeltedEventJS ;; types=SERVER,CLIENT ;; methods=14
+ItemEvents/toolTierRegistry ;; class=ItemToolTierRegistryEventJS ;; types=STARTUP ;; methods=7
+ItemEvents/tooltip ;; class=ItemTooltipEventJS ;; types=CLIENT ;; methods=13
+JadeEvents/onClientRegistration ;; class=WailaClientRegistrationEventJS (third-party) ;; types=CLIENT ;; methods=61
+JadeEvents/onCommonRegistration ;; class=WailaCommonRegistrationEventJS (third-party) ;; types=STARTUP ;; methods=13
+JEIAddedEvents/onRuntimeAvailable ;; class=OnRuntimeAvailableEventJS (third-party) ;; types=CLIENT ;; methods=14
+JEIAddedEvents/registerAdvanced ;; class=RegisterAdvancedEventJS (third-party) ;; types=CLIENT ;; methods=16
+JEIAddedEvents/registerCategories ;; class=RegisterCategoriesEventJS (third-party) ;; types=CLIENT ;; methods=17
+JEIAddedEvents/registerFluidSubtypes ;; class=RegisterFluidSubtypeEventJS (third-party) ;; types=CLIENT ;; methods=14
+JEIAddedEvents/registerGUIHandlers ;; class=RegisterGUIHandlersEventJS (third-party) ;; types=CLIENT ;; methods=14
+JEIAddedEvents/registerIngredients ;; class=RegisterIngredientsEventJS (third-party) ;; types=CLIENT ;; methods=14
+JEIAddedEvents/registerItemSubtypes ;; class=RegisterItemSubtypeEventJS (third-party) ;; types=CLIENT ;; methods=14
+JEIAddedEvents/registerRecipeCatalysts ;; class=RegisterRecipeCatalystsEventJS (third-party) ;; types=CLIENT ;; methods=14
+JEIAddedEvents/registerRecipes ;; class=RegisterRecipesEventJS (third-party) ;; types=CLIENT ;; methods=16
+JEIAddedEvents/registerRecipeTransferHandlers ;; class=RegisterRecipeTransferHandlersEventJS (third-party) ;; types=CLIENT ;; methods=6
+JEIAddedEvents/registerVanillaCategoryExtensions ;; class=RegisterVanillaCategoryExtensionsEventJS (third-party) ;; types=CLIENT ;; methods=14
+JEIEvents/addFluids ;; class=AddJEIEventJS ;; types=CLIENT ;; methods=7
+JEIEvents/addItems ;; class=AddJEIEventJS ;; types=CLIENT ;; methods=7
+JEIEvents/hideCustom ;; class=HideCustomJEIEventJS ;; types=CLIENT ;; methods=7
+JEIEvents/hideFluids ;; class=HideJEIEventJS ;; types=CLIENT ;; methods=9
+JEIEvents/hideItems ;; class=HideJEIEventJS ;; types=CLIENT ;; methods=9
+JEIEvents/information ;; class=InformationJEIEventJS ;; types=CLIENT ;; methods=9
+JEIEvents/removeCategories ;; class=RemoveJEICategoriesEvent ;; types=CLIENT ;; methods=10
+JEIEvents/removeRecipes ;; class=RemoveJEIRecipesEvent ;; types=CLIENT ;; methods=9
+JEIEvents/subtypes ;; class=JEISubtypesEventJS ;; types=CLIENT ;; methods=9
+LDLibUI/block ;; class=BlockUIEventJS (third-party) ;; types=SERVER ;; methods=10
+LDLibUI/item ;; class=ItemUIEventJS (third-party) ;; types=SERVER ;; methods=9
+LevelEvents/afterExplosion ;; class=After ;; types=SERVER,CLIENT ;; methods=21
+LevelEvents/beforeExplosion ;; class=Before ;; types=SERVER,CLIENT ;; methods=16
+LevelEvents/loaded ;; class=SimpleLevelEventJS ;; types=SERVER ;; methods=8
+LevelEvents/tick ;; class=SimpleLevelEventJS ;; types=SERVER,CLIENT ;; methods=8
+LevelEvents/unloaded ;; class=SimpleLevelEventJS ;; types=SERVER ;; methods=8
+LootJS/modifiers ;; class=LootModificationEventJS (third-party) ;; types=SERVER ;; methods=16
+MoreJSEvents/enchantmentTableChanged ;; class=EnchantmentTableServerEventJS (third-party) ;; types=SERVER ;; methods=16
+MoreJSEvents/enchantmentTableEnchant ;; class=PlayerEnchantEventJS (third-party) ;; types=SERVER ;; methods=20
+MoreJSEvents/enchantmentTableIsEnchantable ;; class=EnchantmentTableServerEventJS (third-party) ;; types=SERVER ;; methods=16
+MoreJSEvents/enchantmentTableTooltip ;; class=EnchantmentTableTooltipEventJS (third-party) ;; types=CLIENT ;; methods=16
+MoreJSEvents/filterAvailableEnchantments ;; class=FilterAvailableEnchantmentsEventJS (third-party) ;; types=SERVER ;; methods=13
+MoreJSEvents/filterEnchantedBookTrade ;; class=FilterEnchantedTradeEventJS (third-party) ;; types=SERVER ;; methods=17
+MoreJSEvents/piglinPlayerBehavior ;; class=PiglinPlayerBehaviorEventJS (third-party) ;; types=SERVER ;; methods=20
+MoreJSEvents/playerStartTrading ;; class=StartTradingEventJS (third-party) ;; types=SERVER ;; methods=15
+MoreJSEvents/playerXpChange ;; class=ExperiencePlayerEventJS (third-party) ;; types=SERVER ;; methods=24
+MoreJSEvents/registerPotionBrewing ;; class=PotionBrewingRegisterEvent (third-party) ;; types=STARTUP ;; methods=13
+MoreJSEvents/structureAfterPlace ;; class=StructureAfterPlaceEventJS (third-party) ;; types=SERVER ;; methods=24
+MoreJSEvents/structureLoad ;; class=StructureLoadEventJS (third-party) ;; types=SERVER ;; methods=15
+MoreJSEvents/teleport ;; class=EntityTeleportsEventJS (third-party) ;; types=SERVER ;; methods=17
+MoreJSEvents/updateAbstractVillagerOffers ;; class=UpdateAbstractVillagerOffersEventJS (third-party) ;; types=SERVER ;; methods=24
+MoreJSEvents/updateVillagerOffers ;; class=UpdateVillagerOffersEventJS (third-party) ;; types=SERVER ;; methods=27
+MoreJSEvents/updateWandererOffers ;; class=UpdateAbstractVillagerOffersEventJS (third-party) ;; types=SERVER ;; methods=24
+MoreJSEvents/villagerTrades ;; class=VillagerTradingEventJS (third-party) ;; types=SERVER ;; methods=17
+MoreJSEvents/wandererTrades ;; class=WandererTradingEventJS (third-party) ;; types=SERVER ;; methods=13
+NetworkEvents/dataReceived ;; class=NetworkEventJS ;; types=SERVER,CLIENT ;; methods=15
+PlayerEvents/advancement ;; class=PlayerAdvancementEventJS ;; types=SERVER ;; methods=14
+PlayerEvents/chat ;; class=PlayerChatDecorateEventJS ;; types=SERVER ;; methods=18
+PlayerEvents/chestClosed ;; class=ChestEventJS ;; types=SERVER,CLIENT ;; methods=16
+PlayerEvents/chestOpened ;; class=ChestEventJS ;; types=SERVER,CLIENT ;; methods=16
+PlayerEvents/decorateChat ;; class=PlayerChatDecorateEventJS ;; types=SERVER ;; methods=18
+PlayerEvents/inventoryChanged ;; class=InventoryChangedEventJS ;; types=SERVER,CLIENT ;; methods=15
+PlayerEvents/inventoryClosed ;; class=InventoryEventJS ;; types=SERVER,CLIENT ;; methods=14
+PlayerEvents/inventoryOpened ;; class=InventoryEventJS ;; types=SERVER,CLIENT ;; methods=14
+PlayerEvents/loggedIn ;; class=SimplePlayerEventJS ;; types=SERVER ;; methods=13
+PlayerEvents/loggedOut ;; class=SimplePlayerEventJS ;; types=SERVER ;; methods=13
+PlayerEvents/respawned ;; class=PlayerRespawnedEventJS ;; types=SERVER ;; methods=15
+PlayerEvents/tick ;; class=SimplePlayerEventJS ;; types=SERVER,CLIENT ;; methods=13
+Ponder/registry ;; class=PonderRegistryEventJS (third-party) ;; types=CLIENT ;; methods=8
+Ponder/tags ;; class=PonderItemTagEventJS (third-party) ;; types=CLIENT ;; methods=12
+ProbeJSEvents/fileSaved ;; class=VSCodeFileSavedEventJS (third-party) ;; types=SERVER ;; methods=8
+ProbeJSEvents/generateDoc ;; class=DocGenerationEventJS (third-party) ;; types=SERVER ;; methods=15
+ServerEvents/afterRecipes ;; class=AfterRecipesLoadedEventJS ;; types=SERVER ;; methods=9
+ServerEvents/blockLootTables ;; class=BlockLootEventJS ;; types=SERVER ;; methods=16
+ServerEvents/chestLootTables ;; class=ChestLootEventJS ;; types=SERVER ;; methods=12
+ServerEvents/command ;; class=CommandEventJS ;; types=SERVER ;; methods=13
+ServerEvents/commandRegistry ;; class=CommandRegistryEventJS ;; types=SERVER ;; methods=13
+ServerEvents/compostableRecipes ;; class=CompostableRecipesEventJS ;; types=SERVER ;; methods=9
+ServerEvents/customCommand ;; class=CustomCommandEventJS ;; types=SERVER ;; methods=12
+ServerEvents/entityLootTables ;; class=EntityLootEventJS ;; types=SERVER ;; methods=13
+ServerEvents/fishingLootTables ;; class=FishingLootEventJS ;; types=SERVER ;; methods=12
+ServerEvents/genericLootTables ;; class=GenericLootEventJS ;; types=SERVER ;; methods=12
+ServerEvents/giftLootTables ;; class=GiftLootEventJS ;; types=SERVER ;; methods=12
+ServerEvents/highPriorityData ;; class=DataPackEventJS ;; types=SERVER ;; methods=8
+ServerEvents/loaded ;; class=ServerEventJS ;; types=SERVER ;; methods=7
+ServerEvents/lowPriorityData ;; class=DataPackEventJS ;; types=SERVER ;; methods=8
+ServerEvents/recipes ;; class=RecipesEventJS ;; types=SERVER ;; methods=28
+ServerEvents/specialRecipeSerializers ;; class=SpecialRecipeSerializerManager ;; types=SERVER ;; methods=12
+ServerEvents/tags ;; class=TagEventJS ;; types=SERVER ;; methods=13
+ServerEvents/tick ;; class=ServerEventJS ;; types=SERVER ;; methods=7
+ServerEvents/unloaded ;; class=ServerEventJS ;; types=SERVER ;; methods=7
+StartupEvents/init ;; class=StartupEventJS ;; types=STARTUP ;; methods=6
+StartupEvents/modifyCreativeTab ;; class=CreativeTabEvent ;; types=STARTUP ;; methods=17
+StartupEvents/postInit ;; class=StartupEventJS ;; types=STARTUP ;; methods=6
+StartupEvents/recipeSchemaRegistry ;; class=RecipeSchemaRegistryEventJS ;; types=STARTUP ;; methods=11
+StartupEvents/registry ;; class=RegistryEventJS ;; types=STARTUP ;; methods=10
+WorldgenEvents/add ;; class=AddWorldgenEventJS ;; types=STARTUP ;; methods=11
+WorldgenEvents/remove ;; class=RemoveWorldgenEventJS ;; types=STARTUP ;; methods=23

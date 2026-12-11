@@ -1,0 +1,415 @@
+﻿# method inventory: name ;; count ;; distinct signatures ;; english doc
+success ;; n=310 ;; success(): Object | success(Object): Object ;; doc=Stops the event with the given exit value. Execution will be stopped **immediately**. `success` denotes a `true` outcome.
+exit ;; n=310 ;; exit(): Object | exit(Object): Object ;; doc=Stops the event with the given exit value. Execution will be stopped **immediately**. `exit` denotes a `default` outcome.
+cancel ;; n=310 ;; cancel(): Object | cancel(Object): Object ;; doc=Cancels the event with the given exit value. Execution will be stopped **immediately**. `cancel` denotes a `false` outcome.
+getServer ;; n=75 ;; getServer(): MinecraftServer ;; doc=
+getLevel ;; n=71 ;; getLevel(): Level ;; doc=The level where the detector block is located.
+getPlayer ;; n=63 ;; getPlayer(): LocalPlayer | getPlayer(): Player ;; doc=
+getEntity ;; n=57 ;; getEntity(): AbstractVillager | getEntity(): Entity | getEntity(): LivingEntity | getEntity(): Player ;; doc=The player that broke the block.
+addGameStage ;; n=42 ;; addGameStage(String): void ;; doc=Adds the specified game stage to the player
+hasGameStage ;; n=42 ;; hasGameStage(String): boolean ;; doc=Checks if the player has the specified game stage
+removeGameStage ;; n=42 ;; removeGameStage(String): void ;; doc=Removes the specified game stage from the player
+add ;; n=24 ;; add(Block, BoilerHeaterCallback): void | add(Enchantment[]): void | add(FluidIngredient, PipeHandler): void | add(Ingredient, float): void | add(Ingredient, Object): void | add(ItemStack[]): void | add(ItemStack[], CreativeModeTab$TabVisibility): void | add(Object): void | add(PonderTag, Ingredient): void | add(ResourceLocation, BlockStatePredicate, SpoutHandler): void | add(ResourceLocation, Consumer<Builder>): void | add(ResourceLocation, Consumer<GTOreDefinition>): void | add(ResourceLocation, JsonElement): void | add(ResourceLocation, Object[]): TagWrapper | add(ResourceLocation, String): void | add(String, Consumer<MutableArmorTier>): void | add(String, Consumer<MutableToolTier>): void | add(String, String): void | add(String, String, Consumer<MutableArmorTier>): void | add(String, String, String): void ;; doc=Adds a new armor tier with a parent tier specified by string.
+getItem ;; n=19 ;; getItem(): ItemStack ;; doc=The item that was used to left click the block.
+getBlock ;; n=15 ;; getBlock(): BlockContainerJS ;; doc=The block that was broken.
+remove ;; n=14 ;; remove(Enchantment[]): void | remove(Ingredient): void | remove(PonderTag, Ingredient): void | remove(RecipeFilter): int | remove(RecipeFilter): void | remove(ResourceLocation): void | remove(ResourceLocation, Object[]): TagWrapper | remove(ResourceLocation, ResourceLocation[]): void | remove(ResourceLocation[]): void | remove(String, String): void ;; doc=Removes a new lighter skin
+modify ;; n=11 ;; modify(BlockStatePredicate, Consumer<Block>): void | modify(Ingredient, Consumer<Item>): void | modify(ResourceLocation, Consumer<BedrockFluidDefinition>): void | modify(ResourceLocation, Consumer<BedrockOreDefinition>): void | modify(ResourceLocation, Consumer<GTOreDefinition>): void | modify(ResourceLocation, Consumer<LootBuilder>): void ;; doc=Modifies blocks that match the given predicate. **NOTE**: tag predicates are not supported at this time.
+getOrCreateCustomOverriddenRecipeType ;; n=10 ;; getOrCreateCustomOverriddenRecipeType(ResourceLocation, RecipeType<T>): RecipeType<T> ;; doc=
+removeAll ;; n=10 ;; removeAll(): void | removeAll(BiPredicate<ResourceLocation, GTOreDefinition>): void | removeAll(ResourceLocation): TagWrapper ;; doc=
+getType ;; n=10 ;; getType(): MobSpawnType | getType(): ResourceLocation | getType(): String | getType(): TeleportType ;; doc=The type of spawn.
+clearOverriddenRecipeTypes ;; n=10 ;; clearOverriddenRecipeTypes(): void ;; doc=
+removeCustomRecipeType ;; n=10 ;; removeCustomRecipeType(ResourceLocation): void ;; doc=
+clearCustomRecipeTypes ;; n=10 ;; clearCustomRecipeTypes(): void ;; doc=
+getOrCreateCustomRecipeType ;; n=10 ;; getOrCreateCustomRecipeType(ResourceLocation): RecipeType<CustomJSRecipe> ;; doc=
+removeOverriddenRecipeType ;; n=10 ;; removeOverriddenRecipeType(ResourceLocation): void ;; doc=
+getCustomRecipeType ;; n=10 ;; getCustomRecipeType(ResourceLocation): RecipeType<CustomJSRecipe> ;; doc=
+getOverriddenRecipeType ;; n=10 ;; getOverriddenRecipeType(ResourceLocation): RecipeType<?> ;; doc=
+addJson ;; n=8 ;; addJson(ResourceLocation, JsonElement): void | addJson(ResourceLocation, JsonObject): void ;; doc=
+create ;; n=7 ;; create(Ingredient): PonderBuilderJS | create(String): BuilderBase<? extends T> | create(String): BuilderBase<? extends V> | create(String, String): BuilderBase<? extends T> | create(String, String): BuilderBase<? extends V> | create(String, String): void ;; doc=Adds a new lighter skin
+getHand ;; n=7 ;; getHand(): InteractionHand ;; doc=The hand that was used to right click the block.
+register ;; n=7 ;; register(Ingredient, String, ClampedItemPropertyFunction): void | register(LiteralArgumentBuilder<CommandSourceStack>): LiteralCommandNode<CommandSourceStack> | register(RecipeType<T>, Consumer<RecipeCategoryBuilder<T>>): CustomRecipeCategory<T> | register(RecipeType<T>, List<T>): void | register(ResourceLocation): void | register(ResourceLocation, RecipeSchema): void | register(String, Class<?>, String): String ;; doc=Register a model property for an item. Model properties are used to change the appearance of an item in the world. More about model properties: https://minecraft.fandom.c...
+getWandererTrades ;; n=6 ;; getWandererTrades(): List<VillagerTrades$ItemListing> | getWandererTrades(int): List<VillagerTrades$ItemListing> ;; doc=
+getVillagerTrades ;; n=6 ;; getVillagerTrades(VillagerProfession): List<VillagerTrades$ItemListing> | getVillagerTrades(VillagerProfession, int): List<VillagerTrades$ItemListing> ;; doc=
+getDirectory ;; n=6 ;; getDirectory(): String ;; doc=
+addRandomOffer ;; n=6 ;; addRandomOffer(): MerchantOffer | addRandomOffer(List<VillagerTrades$ItemListing>): MerchantOffer ;; doc=
+of ;; n=5 ;; of(Animal, Player): EntityTameEventJS | of(Entity, int, int, int, int, int, int): EntityEnterChunkEventJS | of(ServerPlayer, boolean): PlayerRespawnEventJS | of(ServerPlayer, ResourceKey<Level>, ResourceKey<Level>): PlayerChangeDimensionEventJS | of(ServerPlayer, ServerPlayer, boolean): PlayerCloneEventJS ;; doc=
+get ;; n=5 ;; get(IIngredientType): HideJEIEventJS | get(int): Data | get(ResourceLocation): TagWrapper ;; doc=
+addConfig ;; n=5 ;; addConfig(ResourceLocation, boolean): void | addConfig(ResourceLocation, Enum<?>): void | addConfig(ResourceLocation, float, float, float, boolean): void | addConfig(ResourceLocation, int, int, int, boolean): void | addConfig(ResourceLocation, String, Predicate<String>): void ;; doc=
+getPosition ;; n=5 ;; getPosition(): BlockPos | getPosition(): Vec3 ;; doc=
+isWanderer ;; n=4 ;; isWanderer(): boolean ;; doc=
+isVillager ;; n=4 ;; isVillager(): boolean ;; doc=
+custom ;; n=4 ;; custom(JsonObject): RecipeJS | custom(ResourceLocation): CustomRecipeListBuilder | custom(ResourceLocation, Consumer<RecipeCategoryBuilder<CustomJSRecipe>>): CustomRecipeCategory<?> | custom(String, Object): CustomBuilderObject ;; doc=
+getInventoryContainer ;; n=4 ;; getInventoryContainer(): AbstractContainerMenu ;; doc=Gets the container that was opened or closed.
+getSecondItem ;; n=4 ;; getSecondItem(): ItemStack ;; doc=
+addTrade ;; n=4 ;; addTrade(int, T extends VillagerTrades$ItemListing): T extends VillagerTrades$ItemListing | addTrade(int, TradeItem[], TradeItem): SimpleTrade | addTrade(VillagerProfession, int, T extends VillagerTrades$ItemListing): T extends VillagerTrades$ItemListing | addTrade(VillagerProfession, int, TradeItem[], TradeItem): SimpleTrade ;; doc=
+getSize ;; n=4 ;; getSize(): float | getSize(): int ;; doc=Returns the size of the explosion.
+getTarget ;; n=4 ;; getTarget(): Entity | getTarget(): RayTraceResultJS ;; doc=The entity that was interacted with.
+createTag ;; n=4 ;; createTag(String, Consumer<Builder>): void | createTag(String, Item, String, String): void | createTag(String, Item, String, String, Ingredient): void | createTag(String, ResourceLocation): ComponentWrapper ;; doc=
+setItem ;; n=4 ;; setItem(CraftingComponent, int, ItemStack): void | setItem(ItemStack): void ;; doc=
+getResultOptional ;; n=3 ;; getResultOptional(): Optional<Object> ;; doc=
+getDetectorId ;; n=3 ;; getDetectorId(): String ;; doc=The id of the detector block when it was registered.
+removeAllFeatures ;; n=3 ;; removeAllFeatures(): void | removeAllFeatures(BiomeFilter): void | removeAllFeatures(BiomeFilter, GenerationStep$Decoration): void ;; doc=
+getReturnType ;; n=3 ;; getReturnType(): String ;; doc=
+itemWasChanged ;; n=3 ;; itemWasChanged(): boolean ;; doc=
+hasResult ;; n=3 ;; hasResult(): boolean ;; doc=
+getId ;; n=3 ;; getId(): ResourceLocation | getId(): String ;; doc=
+getArg ;; n=3 ;; getArg(int): Object ;; doc=
+invokeEvent ;; n=3 ;; invokeEvent(AbstractVillager, MerchantOffers, ItemListing[], List<MerchantOffer>): void ;; doc=
+requiresResult ;; n=3 ;; requiresResult(): boolean ;; doc=
+getItemEntity ;; n=3 ;; getItemEntity(): ItemEntity ;; doc=The item entity that was picked up.
+getSource ;; n=3 ;; getSource(): DamageSource ;; doc=The damage source that triggers the death.
+getInventory ;; n=3 ;; getInventory(): Container | getInventory(): InventoryKJS ;; doc=The inventory that the item was crafted in.
+getY ;; n=3 ;; getY(): double ;; doc=
+getZ ;; n=3 ;; getZ(): double ;; doc=
+getX ;; n=3 ;; getX(): double ;; doc=
+isPowered ;; n=3 ;; isPowered(): boolean ;; doc=If the detector block is powered.
+printFeatures ;; n=3 ;; printFeatures(): void | printFeatures(GenerationStep$Decoration): void | printFeatures(GenerationStep$Decoration, BiomeFilter): void ;; doc=
+removeModdedTrades ;; n=3 ;; removeModdedTrades(): void | removeModdedTrades(int): void | removeModdedTrades(VillagerProfession[], IntRange): void ;; doc=
+scale ;; n=3 ;; scale(float): void | scale(float, float): void | scale(float, float, float): void ;; doc=
+getOffers ;; n=3 ;; getOffers(): MerchantOffers ;; doc=
+getAddedOffers ;; n=3 ;; getAddedOffers(): Collection<MerchantOffer> ;; doc=
+getUsedTrades ;; n=3 ;; getUsedTrades(): List<VillagerTrades$ItemListing> ;; doc=
+addSpawn ;; n=3 ;; addSpawn(BiomeFilter, MobCategory, String): void | addSpawn(Consumer<AddSpawnProperties>): void | addSpawn(MobCategory, String): void ;; doc=
+getMethodName ;; n=3 ;; getMethodName(): String ;; doc=
+deleteAddedOffers ;; n=3 ;; deleteAddedOffers(): void ;; doc=
+getVillagerData ;; n=3 ;; getVillagerData(): VillagerData ;; doc=
+getResult ;; n=3 ;; getResult(): Object ;; doc=
+getLines ;; n=3 ;; getLines(): List<Object> | getLines(): List<String> ;; doc=The lines of debug info. Mutating this list will change the debug info.
+setResult ;; n=3 ;; setResult(Object): void ;; doc=
+getGenericReturnType ;; n=3 ;; getGenericReturnType(): String ;; doc=
+removeVanillaTrades ;; n=3 ;; removeVanillaTrades(): void | removeVanillaTrades(int): void | removeVanillaTrades(VillagerProfession[], IntRange): void ;; doc=
+getParameters ;; n=3 ;; getParameters(): Map<String, Object> ;; doc=
+printFiltered ;; n=3 ;; printFiltered(): void | printFiltered(GenerationStep$Decoration): void | printFiltered(GenerationStep$Decoration, BiomeFilter): void ;; doc=
+getArgs ;; n=3 ;; getArgs(): Object[] ;; doc=
+getAllIngredients ;; n=2 ;; getAllIngredients(): Collection<T> ;; doc=
+printSpawns ;; n=2 ;; printSpawns(): void | printSpawns(MobCategory): void ;; doc=
+addRayTraceCallback ;; n=2 ;; addRayTraceCallback(int, JadeRayTraceCallback): void | addRayTraceCallback(JadeRayTraceCallback): void ;; doc=
+usePickedResult ;; n=2 ;; usePickedResult(Block): void | usePickedResult(EntityType<?>): void ;; doc=
+addItemModNameCallback ;; n=2 ;; addItemModNameCallback(int, JadeItemModNameCallback): void | addItemModNameCallback(JadeItemModNameCallback): void ;; doc=
+countRecipes ;; n=2 ;; countRecipes(RecipeFilter): int ;; doc=
+forEachRecipe ;; n=2 ;; forEachRecipe(RecipeFilter, Consumer<RecipeJS>): void | forEachRecipe(RecipeFilter, Consumer<RecipeKJS>): void ;; doc=
+customSnippet ;; n=2 ;; customSnippet(String, List<String>, List<Object>): DocGenerationEventJS | customSnippet(String, List<String>, List<Object>, String): DocGenerationEventJS ;; doc=
+hideAll ;; n=2 ;; hideAll(): void ;; doc=
+hide ;; n=2 ;; hide(Object): void ;; doc=
+getCategories ;; n=2 ;; getCategories(): Collection<IRecipeCategory<?>> | getCategories(): Collection<IRecipeCategory> ;; doc=
+addSimpleBlock ;; n=2 ;; addSimpleBlock(BlockStatePredicate): void | addSimpleBlock(BlockStatePredicate, ItemStack): void ;; doc=
+addSnippet ;; n=2 ;; addSnippet(String, List<Object>): DocGenerationEventJS | addSnippet(String, List<Object>, String): DocGenerationEventJS ;; doc=
+categoryDecorator ;; n=2 ;; categoryDecorator(CustomRecipeCategoryDecorator.DrawDecorator<T>): CustomRecipeCategoryDecorator<T> | categoryDecorator(CustomRecipeCategoryDecorator.DrawDecorator<T>, CustomRecipeCategoryDecorator.TooltipDecorator<T>): CustomRecipeCategoryDecorator<T> ;; doc=
+getTrades ;; n=2 ;; getTrades(int): List<VillagerTrades$ItemListing> | getTrades(VillagerProfession, int): List<VillagerTrades$ItemListing> ;; doc=
+hideTarget ;; n=2 ;; hideTarget(Block): void | hideTarget(EntityType<?>): void ;; doc=
+shouldPick ;; n=2 ;; shouldPick(BlockState): boolean | shouldPick(Entity): boolean ;; doc=
+getComponent ;; n=2 ;; getComponent(): Component ;; doc=Gets the message that the player sent.
+getMessage ;; n=2 ;; getMessage(): String ;; doc=Gets the message that the player sent.
+removeTrades ;; n=2 ;; removeTrades(TradeFilter): void ;; doc=
+addCustomTrade ;; n=2 ;; addCustomTrade(int, Transformer): void | addCustomTrade(VillagerProfession, int, Transformer): void ;; doc=
+addTooltipCollectedCallback ;; n=2 ;; addTooltipCollectedCallback(int, JadeTooltipCollectedCallback): void | addTooltipCollectedCallback(JadeTooltipCollectedCallback): void ;; doc=
+addRenderBackgroundCallback ;; n=2 ;; addRenderBackgroundCallback(int, JadeRenderBackgroundCallback): void | addRenderBackgroundCallback(JadeRenderBackgroundCallback): void ;; doc=
+addBeforeRenderCallback ;; n=2 ;; addBeforeRenderCallback(int, JadeBeforeRenderCallback): void | addBeforeRenderCallback(JadeBeforeRenderCallback): void ;; doc=
+shouldHide ;; n=2 ;; shouldHide(BlockState): boolean | shouldHide(Entity): boolean ;; doc=
+fluidStorage ;; n=2 ;; fluidStorage(ResourceLocation): ClientExtensionProviderBuilder<CompoundTag, FluidView> | fluidStorage(ResourceLocation, Class<? extends T>): ServerExtensionProviderBuilder<T, CompoundTag> ;; doc=
+addAfterRenderCallback ;; n=2 ;; addAfterRenderCallback(int, JadeAfterRenderCallback): void | addAfterRenderCallback(JadeAfterRenderCallback): void ;; doc=
+progress ;; n=2 ;; progress(ResourceLocation): ClientExtensionProviderBuilder<CompoundTag, ProgressView> | progress(ResourceLocation, Class<? extends T>): ServerExtensionProviderBuilder<T, CompoundTag> ;; doc=
+forEachTrades ;; n=2 ;; forEachTrades(ForEachCallback): void | forEachTrades(VillagerProfession[], IntRange, Consumer<List<VillagerTrades$ItemListing>>): void ;; doc=
+getUsername ;; n=2 ;; getUsername(): String ;; doc=Gets the username of the player that sent the message.
+setMessage ;; n=2 ;; setMessage(Component): void ;; doc=Sets the message that the player sent.
+setComponent ;; n=2 ;; setComponent(Component): void ;; doc=Sets the message that the player sent.
+itemStorage ;; n=2 ;; itemStorage(ResourceLocation): ClientExtensionProviderBuilder<ItemStack, ItemView> | itemStorage(ResourceLocation, Class<? extends T>): ServerExtensionProviderBuilder<T, ItemStack> ;; doc=
+energyStorage ;; n=2 ;; energyStorage(ResourceLocation): ClientExtensionProviderBuilder<CompoundTag, EnergyView> | energyStorage(ResourceLocation, Class<? extends T>): ServerExtensionProviderBuilder<T, CompoundTag> ;; doc=
+returningFromEnd ;; n=2 ;; returningFromEnd(): boolean ;; doc=
+leavingEnd ;; n=2 ;; leavingEnd(): boolean ;; doc=
+causedByDeath ;; n=2 ;; causedByDeath(): boolean ;; doc=
+translate ;; n=2 ;; translate(double, double): void | translate(double, double, double): void ;; doc=
+addBefore ;; n=2 ;; addBefore(ItemStack, ItemStack[]): void | addBefore(ItemStack, ItemStack[], CreativeModeTab$TabVisibility): void ;; doc=
+addAdvanced ;; n=2 ;; addAdvanced(BlockStatePredicate, BoilerHeaterCallback): void | addAdvanced(Ingredient, StaticTooltipHandlerFromJS): void ;; doc=Adds a dynamic tooltip handler to all items matching the ingredient.
+causedByPortal ;; n=2 ;; causedByPortal(): boolean ;; doc=
+getOldPlayer ;; n=2 ;; getOldPlayer(): Player | getOldPlayer(): ServerPlayer ;; doc=Gets the player that was before respawn. Note that this entity is already removed from the world.
+vertex ;; n=2 ;; vertex(Matrix4f, float, float, float, int): void | vertex(Matrix4f, float, float, float, int, float, float): void ;; doc=
+runInParallel ;; n=2 ;; runInParallel(Callable<T>): T | runInParallel(Runnable): void ;; doc=
+getEnchantments ;; n=2 ;; getEnchantments(): List<Enchantment> | getEnchantments(): List<EnchantmentInstance> ;; doc=
+addPotionBrewing ;; n=2 ;; addPotionBrewing(Ingredient, Potion): void | addPotionBrewing(Ingredient, Potion, Potion): void ;; doc=
+rectangle ;; n=2 ;; rectangle(float, float, float, float, float, int): void | rectangle(float, float, float, float, float, int, float, float, float, float): void ;; doc=
+getExploder ;; n=2 ;; getExploder(): LivingEntity ;; doc=
+getSlot ;; n=2 ;; getSlot(): int ;; doc=Gets the slot that was changed.
+beginQuads ;; n=2 ;; beginQuads(boolean): void | beginQuads(VertexFormat): void ;; doc=
+getFacing ;; n=2 ;; getFacing(): Direction ;; doc=The face of the block that was left clicked.
+addAll ;; n=2 ;; addAll(Map<String, String>): void | addAll(String, Map<String, String>): void ;; doc=
+addDrop ;; n=2 ;; addDrop(ItemStack): ItemEntity | addDrop(ItemStack, float): ItemEntity ;; doc=
+removeFeatureById ;; n=2 ;; removeFeatureById(BiomeFilter, GenerationStep$Decoration, ResourceLocation[]): void | removeFeatureById(GenerationStep$Decoration, ResourceLocation[]): void ;; doc=
+getCategoryIds ;; n=2 ;; getCategoryIds(): Collection<ResourceLocation> ;; doc=
+mapRecipe ;; n=2 ;; mapRecipe(String, ResourceLocation): void | mapRecipe(String, String): void ;; doc=
+addAfter ;; n=2 ;; addAfter(ItemStack, ItemStack[]): void | addAfter(ItemStack, ItemStack[], CreativeModeTab$TabVisibility): void ;; doc=
+getShowDebug ;; n=2 ;; getShowDebug(): boolean ;; doc=Whether the debug info should be rendered.
+validateContainer ;; n=1 ;; validateContainer(Item, Ingredient, Item): void ;; doc=
+removeByPotion ;; n=1 ;; removeByPotion(Potion, Ingredient, Potion): void ;; doc=
+getExperienceLevel ;; n=1 ;; getExperienceLevel(): int ;; doc=
+setTotalExperience ;; n=1 ;; setTotalExperience(int): void ;; doc=
+forEachOffers ;; n=1 ;; forEachOffers(BiConsumer<OfferExtension, Integer>): void ;; doc=
+getTotalExperience ;; n=1 ;; getTotalExperience(): int ;; doc=
+addContainerRecipe ;; n=1 ;; addContainerRecipe(Item, Ingredient, Item): void ;; doc=
+setAmount ;; n=1 ;; setAmount(int): void ;; doc=
+getRemainingExperience ;; n=1 ;; getRemainingExperience(): int ;; doc=
+setExperienceProgress ;; n=1 ;; setExperienceProgress(float): void ;; doc=
+willLevelUp ;; n=1 ;; willLevelUp(): boolean ;; doc=
+getExperienceProgress ;; n=1 ;; getExperienceProgress(): float ;; doc=
+removeContainer ;; n=1 ;; removeContainer(Ingredient): void ;; doc=
+setExperienceLevel ;; n=1 ;; setExperienceLevel(int): void ;; doc=
+getXpNeededForNextLevel ;; n=1 ;; getXpNeededForNextLevel(): int ;; doc=
+getAmount ;; n=1 ;; getAmount(): int ;; doc=
+addCustomBrewing ;; n=1 ;; addCustomBrewing(Ingredient, Ingredient, ItemStack): void ;; doc=
+getEntities ;; n=1 ;; getEntities(): EntityInfoWrapper ;; doc=
+setY ;; n=1 ;; setY(double): void ;; doc=
+getPalette ;; n=1 ;; getPalette(int): PaletteWrapper ;; doc=
+getGenStep ;; n=1 ;; getGenStep(): String ;; doc=
+getIntersectionMap ;; n=1 ;; getIntersectionMap(): Map<StructurePiece, BoundingBox> ;; doc=
+invoke ;; n=1 ;; invoke(StructureTemplate, ResourceLocation): void ;; doc=
+setX ;; n=1 ;; setX(double): void ;; doc=
+getPalettesSize ;; n=1 ;; getPalettesSize(): int ;; doc=
+getEntitiesSize ;; n=1 ;; getEntitiesSize(): int ;; doc=
+removePalette ;; n=1 ;; removePalette(int): void ;; doc=
+setZ ;; n=1 ;; setZ(double): void ;; doc=
+getStructureSize ;; n=1 ;; getStructureSize(): Vec3i ;; doc=
+forEachPalettes ;; n=1 ;; forEachPalettes(Consumer<PaletteWrapper>): void ;; doc=
+getIntersectionPieces ;; n=1 ;; getIntersectionPieces(): Collection<StructurePiece> ;; doc=
+getStructureBoundingBox ;; n=1 ;; getStructureBoundingBox(): BoundingBox ;; doc=
+getStructureManager ;; n=1 ;; getStructureManager(): StructureManager ;; doc=
+getStructure ;; n=1 ;; getStructure(): Structure ;; doc=
+getChunkPos ;; n=1 ;; getChunkPos(): ChunkPos ;; doc=
+getRandomSource ;; n=1 ;; getRandomSource(): RandomSource ;; doc=
+getChunkBoundingBox ;; n=1 ;; getChunkBoundingBox(): BoundingBox ;; doc=
+getPiecesContainer ;; n=1 ;; getPiecesContainer(): PiecesContainer ;; doc=
+getMerchant ;; n=1 ;; getMerchant(): Merchant ;; doc=
+getWorldGenLevel ;; n=1 ;; getWorldGenLevel(): WorldGenLevel ;; doc=
+getIntersectionBoxes ;; n=1 ;; getIntersectionBoxes(): Collection<BoundingBox> ;; doc=
+getPieceType ;; n=1 ;; getPieceType(StructurePieceType): ResourceLocation ;; doc=
+getChunkGenerator ;; n=1 ;; getChunkGenerator(): ChunkGenerator ;; doc=
+recipeStream ;; n=1 ;; recipeStream(RecipeFilter): Stream<RecipeJS> ;; doc=
+setItemErrors ;; n=1 ;; setItemErrors(boolean): void ;; doc=
+findRecipes ;; n=1 ;; findRecipes(RecipeFilter): Collection<RecipeJS> ;; doc=
+findRecipeIds ;; n=1 ;; findRecipeIds(RecipeFilter): Collection<ResourceLocation> ;; doc=
+printAllTypes ;; n=1 ;; printAllTypes(): void ;; doc=
+isSpecial ;; n=1 ;; isSpecial(Recipe<?>): boolean ;; doc=
+ignoreSpecialFlag ;; n=1 ;; ignoreSpecialFlag(ResourceLocation): void ;; doc=
+printExamples ;; n=1 ;; printExamples(String): void ;; doc=
+reset ;; n=1 ;; reset(): void ;; doc=
+replaceInput ;; n=1 ;; replaceInput(RecipeFilter, ReplacementMatch, InputReplacement): void ;; doc=
+replaceOutput ;; n=1 ;; replaceOutput(RecipeFilter, ReplacementMatch, OutputReplacement): void ;; doc=
+printTypes ;; n=1 ;; printTypes(): void ;; doc=
+getRecipes ;; n=1 ;; getRecipes(): Map<String, Object> ;; doc=
+addRecipe ;; n=1 ;; addRecipe(RecipeJS, boolean): RecipeJS ;; doc=
+getRecipeFunction ;; n=1 ;; getRecipeFunction(String): RecipeTypeFunction ;; doc=
+containsRecipe ;; n=1 ;; containsRecipe(RecipeFilter): boolean ;; doc=
+takeId ;; n=1 ;; takeId(RecipeJS, String, String): ResourceLocation ;; doc=
+customFilter ;; n=1 ;; customFilter(Predicate<RecipeKJS>): RecipeFilter ;; doc=
+createCustom ;; n=1 ;; createCustom(String, Supplier<Object>): CustomBuilderObject ;; doc=
+addLake ;; n=1 ;; addLake(Consumer<AddLakeProperties>): void ;; doc=
+namespace ;; n=1 ;; namespace(String): RecipeNamespace ;; doc=
+getComponents ;; n=1 ;; getComponents(): Map<String, RecipeComponentFactory> ;; doc=
+addOre ;; n=1 ;; addOre(Consumer<AddOreProperties>): void ;; doc=
+removeSpawns ;; n=1 ;; removeSpawns(Consumer<RemoveSpawnsProperties>): void ;; doc=
+printFeaturesForType ;; n=1 ;; printFeaturesForType(GenerationStep$Decoration, BiomeFilter, boolean): void ;; doc=
+removeAllSpawns ;; n=1 ;; removeAllSpawns(): void ;; doc=
+removeOres ;; n=1 ;; removeOres(Consumer<RemoveOresProperties>): void ;; doc=
+addSpecialFlag ;; n=1 ;; addSpecialFlag(ResourceLocation): void ;; doc=
+removeAllTagsFrom ;; n=1 ;; removeAllTagsFrom(Object[]): void ;; doc=
+ignoreSpecialMod ;; n=1 ;; ignoreSpecialMod(String): void ;; doc=
+addSpecialMod ;; n=1 ;; addSpecialMod(String): void ;; doc=
+getElementIds ;; n=1 ;; getElementIds(): Set<ResourceLocation> ;; doc=
+removeSearch ;; n=1 ;; removeSearch(Ingredient): void ;; doc=
+removeDisplay ;; n=1 ;; removeDisplay(Ingredient): void ;; doc=
+setIcon ;; n=1 ;; setIcon(ItemStack): void ;; doc=
+setDisplayName ;; n=1 ;; setDisplayName(Component): void ;; doc=
+stage ;; n=1 ;; stage(RecipeFilter, String): void ;; doc=
+specialType ;; n=1 ;; specialType(String, List<Object>): DocGenerationEventJS ;; doc=
+transformByName ;; n=1 ;; transformByName(String, Consumer<DocumentClass>): DocGenerationEventJS ;; doc=
+postToHandlers ;; n=1 ;; postToHandlers(VSCodeFileSavedEventJS): void ;; doc=
+getProperty ;; n=1 ;; getProperty(JsonObject): AbstractProperty<?> ;; doc=
+transformDocument ;; n=1 ;; transformDocument(Class<?>, Consumer<DocumentClass>): DocGenerationEventJS ;; doc=
+modifyBlock ;; n=1 ;; modifyBlock(BlockStatePredicate, Consumer<LootBuilder>): void ;; doc=
+addBlock ;; n=1 ;; addBlock(BlockStatePredicate, Consumer<LootBuilder>): void ;; doc=
+getJavaClass ;; n=1 ;; getJavaClass(Class<?>): DocumentClass ;; doc=
+build ;; n=1 ;; build(BlockStatePredicate, Consumer<LootBuilder>): void ;; doc=
+getVillagerLevel ;; n=1 ;; getVillagerLevel(): int ;; doc=
+getChannel ;; n=1 ;; getChannel(): String ;; doc=The channel of the packet.
+getProfession ;; n=1 ;; getProfession(): VillagerProfession ;; doc=
+isProfession ;; n=1 ;; isProfession(VillagerProfession): boolean ;; doc=
+getData ;; n=1 ;; getData(): CompoundTag ;; doc=The data of the packet.
+printParticleNames ;; n=1 ;; printParticleNames(): void ;; doc=
+removeTag ;; n=1 ;; removeTag(PonderTag[]): void ;; doc=
+getAdvancement ;; n=1 ;; getAdvancement(): AdvancementJS ;; doc=Returns the advancement that was obtained.
+getKeepData ;; n=1 ;; getKeepData(): boolean ;; doc=Gets whether the player's data was kept, e.g. when returning from the end.
+isForSinglePlayer ;; n=1 ;; isForSinglePlayer(): boolean ;; doc=
+getCommands ;; n=1 ;; getCommands(): ClassWrapper<Commands> ;; doc=
+getBuiltinSuggestions ;; n=1 ;; getBuiltinSuggestions(): ClassWrapper<SharedSuggestionProvider> ;; doc=
+isForMultiPlayer ;; n=1 ;; isForMultiPlayer(): boolean ;; doc=
+modifyEntity ;; n=1 ;; modifyEntity(EntityType<?>, Consumer<LootBuilder>): void ;; doc=
+addGeneric ;; n=1 ;; addGeneric(ResourceLocation, Consumer<LootBuilder>): void ;; doc=
+addGift ;; n=1 ;; addGift(ResourceLocation, Consumer<LootBuilder>): void ;; doc=
+addEntity ;; n=1 ;; addEntity(EntityType<?>, Consumer<LootBuilder>): void ;; doc=
+addFishing ;; n=1 ;; addFishing(ResourceLocation, Consumer<LootBuilder>): void ;; doc=
+getInput ;; n=1 ;; getInput(): String ;; doc=
+setException ;; n=1 ;; setException(Throwable): void ;; doc=
+addChest ;; n=1 ;; addChest(ResourceLocation, Consumer<LootBuilder>): void ;; doc=
+getException ;; n=1 ;; getException(): Throwable ;; doc=
+getParseResults ;; n=1 ;; getParseResults(): ParseResults<CommandSourceStack> ;; doc=
+getArguments ;; n=1 ;; getArguments(): ClassWrapper<ArgumentTypeWrappers> ;; doc=
+getRegistry ;; n=1 ;; getRegistry(): CommandBuildContext ;; doc=
+setParseResults ;; n=1 ;; setParseResults(ParseResults<CommandSourceStack>): void ;; doc=
+getCommandName ;; n=1 ;; getCommandName(): String ;; doc=
+setBehavior ;; n=1 ;; setBehavior(PiglinBehavior): void ;; doc=
+getNewWorldKey ;; n=1 ;; getNewWorldKey(): ResourceKey<Level> ;; doc=
+getOldLevel ;; n=1 ;; getOldLevel(): Level ;; doc=
+getOldWorldKey ;; n=1 ;; getOldWorldKey(): ResourceKey<Level> ;; doc=
+getNewLevel ;; n=1 ;; getNewLevel(): Level ;; doc=
+getNewPlayer ;; n=1 ;; getNewPlayer(): Player ;; doc=
+getLootingLevel ;; n=1 ;; getLootingLevel(): int ;; doc=
+isRecentlyHit ;; n=1 ;; isRecentlyHit(): boolean ;; doc=
+getSpawner ;; n=1 ;; getSpawner(): BaseSpawner ;; doc=The spawner that spawned the entity. Can be null if the entity was spawned by worldgen.
+getDrops ;; n=1 ;; getDrops(): List<ItemEntity> ;; doc=
+getAnimal ;; n=1 ;; getAnimal(): Entity ;; doc=
+setShaderInstance ;; n=1 ;; setShaderInstance(Supplier<ShaderInstance>): void ;; doc=
+getPrevX ;; n=1 ;; getPrevX(): int ;; doc=
+resetShaderColor ;; n=1 ;; resetShaderColor(): void ;; doc=
+multiplyWithMatrix ;; n=1 ;; multiplyWithMatrix(Matrix4f): void ;; doc=
+getPrevZ ;; n=1 ;; getPrevZ(): int ;; doc=
+getChunkY ;; n=1 ;; getChunkY(): int ;; doc=
+getChunkX ;; n=1 ;; getChunkX(): int ;; doc=
+getPrevY ;; n=1 ;; getPrevY(): int ;; doc=
+getChunkZ ;; n=1 ;; getChunkZ(): int ;; doc=
+getDamage ;; n=1 ;; getDamage(): float ;; doc=The amount of damage.
+setFallbackItem ;; n=1 ;; setFallbackItem(CraftingComponent, ItemStack): void ;; doc=
+setFallbackTag ;; n=1 ;; setFallbackTag(CraftingComponent, ResourceLocation): void ;; doc=
+createMaterialEntry ;; n=1 ;; createMaterialEntry(String, MaterialEntry): ComponentWrapper ;; doc=
+setMaterialEntries ;; n=1 ;; setMaterialEntries(CraftingComponent, Map<Object, Object>): void ;; doc=
+setMaterialEntry ;; n=1 ;; setMaterialEntry(CraftingComponent, int, MaterialEntry): void ;; doc=
+registerAll ;; n=1 ;; registerAll(String, ClampedItemPropertyFunction): void ;; doc=Register a model property for all items.
+isShift ;; n=1 ;; isShift(): boolean ;; doc=Is shift key pressed.
+removeTiers ;; n=1 ;; removeTiers(CraftingComponent, int[]): void ;; doc=
+removeTier ;; n=1 ;; removeTier(CraftingComponent, int): void ;; doc=
+setFallbackMaterialEntry ;; n=1 ;; setFallbackMaterialEntry(CraftingComponent, MaterialEntry): void ;; doc=
+registerFreeCape ;; n=1 ;; registerFreeCape(ResourceLocation, ResourceLocation): void ;; doc=- id: ResourceLocation- An identifier for the cape - texture: ResourceLocation- The full path to the cape's texture in a resource pack Registers a cape that will always b...
+unlockCapeFor ;; n=1 ;; unlockCapeFor(UUID, ResourceLocation): void ;; doc=- owner: UUID- The UUID of the player to give the cape to. - capeId: ResourceLocation- The cape to give Automatically makes a cape available to a player.
+modifyAll ;; n=1 ;; modifyAll(BiConsumer<ResourceLocation, GTOreDefinition>): void ;; doc=
+registerCape ;; n=1 ;; registerCape(ResourceLocation, ResourceLocation): void ;; doc=- id: ResourceLocation- An identifier for the cape - texture: ResourceLocation- The full path to the cape's texture in a resource pack Registers a cape.
+set ;; n=1 ;; set(CraftingComponent, Map<Object, Object>): void ;; doc=
+setTag ;; n=1 ;; setTag(CraftingComponent, int, ResourceLocation): void ;; doc=
+createItem ;; n=1 ;; createItem(String, ItemStack): ComponentWrapper ;; doc=
+setItems ;; n=1 ;; setItems(CraftingComponent, Map<Object, Object>): void ;; doc=
+setTags ;; n=1 ;; setTags(CraftingComponent, Map<Object, Object>): void ;; doc=
+defaultItemModel ;; n=1 ;; defaultItemModel(ResourceLocation): void ;; doc=
+registerMenuScreen ;; n=1 ;; registerMenuScreen(MenuType<?>, ScreenFactory): void ;; doc=
+addMultipartBlockState ;; n=1 ;; addMultipartBlockState(ResourceLocation, Consumer<MultipartBlockStateGenerator>): void ;; doc=
+defaultHandheldItemModel ;; n=1 ;; defaultHandheldItemModel(ResourceLocation): void ;; doc=
+registerBlockEntityRenderer ;; n=1 ;; registerBlockEntityRenderer(BlockEntityType<?>, BlockEntityRendererProvider): void ;; doc=
+renameEntity ;; n=1 ;; renameEntity(ResourceLocation, String): void ;; doc=
+renameBlock ;; n=1 ;; renameBlock(Block, String): void ;; doc=
+registerEntityRenderer ;; n=1 ;; registerEntityRenderer(EntityType<?>, EntityRendererProvider): void ;; doc=
+renameItem ;; n=1 ;; renameItem(ItemStack, String): void ;; doc=
+addBlockState ;; n=1 ;; addBlockState(ResourceLocation, Consumer<VariantBlockStateGenerator>): void ;; doc=
+getDistance ;; n=1 ;; getDistance(): float ;; doc=The distance of the entity from the block.
+afterPosted ;; n=1 ;; afterPosted(EventResult): void ;; doc=
+setXp ;; n=1 ;; setXp(int): void ;; doc=Sets the experience dropped by the block. Only works on Forge.
+getXp ;; n=1 ;; getXp(): int ;; doc=The experience dropped by the block. Always `0` on Fabric.
+createTransmission ;; n=1 ;; createTransmission(String): TransmissionSetBuilder ;; doc=
+addLang ;; n=1 ;; addLang(String, String): void ;; doc=
+stencil ;; n=1 ;; stencil(ResourceLocation, String, JsonObject): void ;; doc=
+createCasing ;; n=1 ;; createCasing(String): CasingSetBuilder ;; doc=
+addModel ;; n=1 ;; addModel(String, ResourceLocation, Consumer<ModelGenerator>): void ;; doc=
+renameBiome ;; n=1 ;; renameBiome(ResourceLocation, String): void ;; doc=
+pop ;; n=1 ;; pop(): void ;; doc=
+getMatrix ;; n=1 ;; getMatrix(): Matrix4f ;; doc=
+begin ;; n=1 ;; begin(VertexFormat$Mode, VertexFormat): void ;; doc=
+push ;; n=1 ;; push(): void ;; doc=
+bindTextureForSetup ;; n=1 ;; bindTextureForSetup(ResourceLocation): void ;; doc=
+setPositionColorShader ;; n=1 ;; setPositionColorShader(): void ;; doc=
+setPositionColorTextureShader ;; n=1 ;; setPositionColorTextureShader(): void ;; doc=
+setShaderColor ;; n=1 ;; setShaderColor(float, float, float, float): void ;; doc=
+setShaderTexture ;; n=1 ;; setShaderTexture(ResourceLocation): void ;; doc=
+end ;; n=1 ;; end(): void ;; doc=
+rawText ;; n=1 ;; rawText(FormattedCharSequence, int, int, int, boolean): void ;; doc=
+alignX ;; n=1 ;; alignX(float, float, AlignMode): float ;; doc=
+text ;; n=1 ;; text(Component, int, int, int, boolean): void ;; doc=
+getVariables ;; n=1 ;; getVariables(): VariableSet ;; doc=
+rotateDeg ;; n=1 ;; rotateDeg(float): void ;; doc=
+multiply ;; n=1 ;; multiply(Quaternionf): void ;; doc=
+blend ;; n=1 ;; blend(boolean): void ;; doc=
+rotateRad ;; n=1 ;; rotateRad(float): void ;; doc=
+alignY ;; n=1 ;; alignY(float, float, AlignMode): float ;; doc=
+isAlt ;; n=1 ;; isAlt(): boolean ;; doc=Is alt key pressed.
+disableSkeletonHeadDrop ;; n=1 ;; disableSkeletonHeadDrop(): void ;; doc=
+addLootTypeModifier ;; n=1 ;; addLootTypeModifier(LootContextType[]): LootActionsBuilderJS ;; doc=
+setSize ;; n=1 ;; setSize(float): void ;; doc=Sets the size of the explosion.
+disableCreeperHeadDrop ;; n=1 ;; disableCreeperHeadDrop(): void ;; doc=
+addEntityLootModifier ;; n=1 ;; addEntityLootModifier(EntityType<?>[]): LootActionsBuilderJS ;; doc=
+disableZombieHeadDrop ;; n=1 ;; disableZombieHeadDrop(): void ;; doc=
+addLootTableModifier ;; n=1 ;; addLootTableModifier(ResourceLocationFilter[]): LootActionsBuilderJS ;; doc=
+disableWitherStarDrop ;; n=1 ;; disableWitherStarDrop(): void ;; doc=
+addBlockLootModifier ;; n=1 ;; addBlockLootModifier(Object): LootActionsBuilderJS ;; doc=
+removeKnockback ;; n=1 ;; removeKnockback(): void ;; doc=Remove all knockback from all affected *players*.
+getHeld ;; n=1 ;; getHeld(): ItemStack ;; doc=
+getAffectedBlocks ;; n=1 ;; getAffectedBlocks(): List<BlockContainerJS> ;; doc=Gets a list of all blocks affected by the explosion.
+registerInterpreter ;; n=1 ;; registerInterpreter(Item, Interpreter): void ;; doc=
+getPos ;; n=1 ;; getPos(): BlockPos ;; doc=
+getAffectedEntities ;; n=1 ;; getAffectedEntities(): EntityArrayList ;; doc=Gets a list of all entities affected by the explosion.
+removeAllAffectedEntities ;; n=1 ;; removeAllAffectedEntities(): void ;; doc=Remove all entities from the list of affected entities.
+removeAffectedBlock ;; n=1 ;; removeAffectedBlock(BlockContainerJS): void ;; doc=Remove a block from the list of affected blocks.
+removeAllAffectedBlocks ;; n=1 ;; removeAllAffectedBlocks(): void ;; doc=Remove all blocks from the list of affected blocks.
+removeAffectedEntity ;; n=1 ;; removeAffectedEntity(Entity): void ;; doc=Remove an entity from the list of affected entities.
+disableLootModification ;; n=1 ;; disableLootModification(ResourceLocationFilter[]): void ;; doc=
+printEnchantments ;; n=1 ;; printEnchantments(): void ;; doc=
+isAggressiveAlready ;; n=1 ;; isAggressiveAlready(): boolean ;; doc=
+addWithLevel ;; n=1 ;; addWithLevel(Enchantment, int): void ;; doc=
+getRandom ;; n=1 ;; getRandom(): RandomSource ;; doc=
+getPreviousTargetPlayer ;; n=1 ;; getPreviousTargetPlayer(): Player ;; doc=
+ignoreHoldingCheck ;; n=1 ;; ignoreHoldingCheck(): void ;; doc=
+getPiglin ;; n=1 ;; getPiglin(): Piglin ;; doc=
+isIgnoreHoldingCheck ;; n=1 ;; isIgnoreHoldingCheck(): boolean ;; doc=
+getBehavior ;; n=1 ;; getBehavior(): PiglinBehavior ;; doc=
+printEnchantmentInstances ;; n=1 ;; printEnchantmentInstances(): void ;; doc=
+getClickedButton ;; n=1 ;; getClickedButton(): int ;; doc=
+getCosts ;; n=1 ;; getCosts(): int ;; doc=
+enableLogging ;; n=1 ;; enableLogging(): void ;; doc=
+getEnchantmentIds ;; n=1 ;; getEnchantmentIds(): List<ResourceLocation> ;; doc=
+getRequiredLevel ;; n=1 ;; getRequiredLevel(): int ;; doc=
+getPowerLevel ;; n=1 ;; getPowerLevel(): int ;; doc=
+getEnchantmentInstances ;; n=1 ;; getEnchantmentInstances(): List<EnchantmentInstance> ;; doc=
+getClue ;; n=1 ;; getClue(): EnchantmentInstance ;; doc=
+getClueId ;; n=1 ;; getClueId(): ResourceLocation ;; doc=
+setServerData ;; n=1 ;; setServerData(CompoundTag): void ;; doc=
+maybeLowVisionUser ;; n=1 ;; maybeLowVisionUser(): boolean ;; doc=
+blockAccessor ;; n=1 ;; blockAccessor(): Builder ;; doc=
+addConfigListener ;; n=1 ;; addConfigListener(ResourceLocation, Consumer<ResourceLocation>): void ;; doc=
+isServerConnected ;; n=1 ;; isServerConnected(): boolean ;; doc=
+getAccessorHandler ;; n=1 ;; getAccessorHandler(Class<? extends Accessor<?>>): Accessor.ClientHandler<Accessor<?>> ;; doc=
+registerEntityComponent ;; n=1 ;; registerEntityComponent(IEntityComponentProvider, Class<? extends Entity>): void ;; doc=
+getBlockCamouflage ;; n=1 ;; getBlockCamouflage(LevelAccessor, BlockPos): ItemStack ;; doc=
+getServerData ;; n=1 ;; getServerData(): CompoundTag ;; doc=
+registerBlockIcon ;; n=1 ;; registerBlockIcon(IBlockComponentProvider, Class<? extends Block>): void ;; doc=
+addAdvancedToAll ;; n=1 ;; addAdvancedToAll(StaticTooltipHandlerFromJS): void ;; doc=Adds a dynamic tooltip handler to all items.
+block ;; n=1 ;; block(ResourceLocation, Class<? extends Block>): BlockComponentProviderBuilder ;; doc=
+isCtrl ;; n=1 ;; isCtrl(): boolean ;; doc=Is control key pressed.
+addToAll ;; n=1 ;; addToAll(Object): void ;; doc=Adds text to all items.
+entity ;; n=1 ;; entity(ResourceLocation, Class<? extends Entity>): EntityComponentProviderBuilder ;; doc=
+registerEntityIcon ;; n=1 ;; registerEntityIcon(IEntityComponentProvider, Class<? extends Entity>): void ;; doc=
+entityAccessor ;; n=1 ;; entityAccessor(): Builder ;; doc=
+isClientFeature ;; n=1 ;; isClientFeature(ResourceLocation): boolean ;; doc=
+createPluginConfigScreen ;; n=1 ;; createPluginConfigScreen(Screen, String): Screen ;; doc=
+registerProgressClient ;; n=1 ;; registerProgressClient(IClientExtensionProvider<CompoundTag, ProgressView>): void ;; doc=
+wrap ;; n=1 ;; wrap(RecipeType<T>, IRecipeCategory<T>, Consumer<RecipeCategoryWrapperBuilder<T>>): CustomRecipeCategory<T> ;; doc=
+addItem ;; n=1 ;; addItem(Ingredient, Component[]): void ;; doc=
+blockDataProvider ;; n=1 ;; blockDataProvider(ResourceLocation, Class<? extends BlockEntity>): ServerDataProviderBuilder<BlockAccessor> ;; doc=
+entityDataProvider ;; n=1 ;; entityDataProvider(ResourceLocation, Class<? extends Entity>): ServerDataProviderBuilder<EntityAccessor> ;; doc=
+addForType ;; n=1 ;; addForType(IIngredientType<T>, Object, Component[]): void ;; doc=
+useNBT ;; n=1 ;; useNBT(Ingredient): void ;; doc=
+useNBTKey ;; n=1 ;; useNBTKey(Ingredient, String): void ;; doc=
+addFluid ;; n=1 ;; addFluid(Object, Component[]): void ;; doc=
+removeIf ;; n=1 ;; removeIf(Predicate<IRecipeCategory<?>>): void ;; doc=
+getRegistration ;; n=1 ;; getRegistration(): IWailaCommonRegistration ;; doc=
+registerBlockComponent ;; n=1 ;; registerBlockComponent(IBlockComponentProvider, Class<? extends Block>): void ;; doc=
+registerItemStorageClient ;; n=1 ;; registerItemStorageClient(IClientExtensionProvider<ItemStack, ItemView>): void ;; doc=
+registerFluidStorageClient ;; n=1 ;; registerFluidStorageClient(IClientExtensionProvider<CompoundTag, FluidView>): void ;; doc=
+markAsServerFeature ;; n=1 ;; markAsServerFeature(ResourceLocation): void ;; doc=
+isShowDetailsPressed ;; n=1 ;; isShowDetailsPressed(): boolean ;; doc=
+registerAccessorHandler ;; n=1 ;; registerAccessorHandler(Class<T extends Accessor<?>>, Accessor.ClientHandler<T extends Accessor<?>>): void ;; doc=
+registerCustomEnchantPower ;; n=1 ;; registerCustomEnchantPower(Block, CustomEnchantPower): void ;; doc=
+markAsClientFeature ;; n=1 ;; markAsClientFeature(ResourceLocation): void ;; doc=
+registerEnergyStorageClient ;; n=1 ;; registerEnergyStorageClient(IClientExtensionProvider<CompoundTag, EnergyView>): void ;; doc=
