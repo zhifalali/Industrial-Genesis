@@ -1,0 +1,63 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "7446F8493040B836"
+	group: "7742F3E23268F95E"
+	icon: "minecraft:raw_copper"
+	id: "7446F8493040B836"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "4DE2532C9AB3AC57"
+			tasks: [{
+				id: "40CC49C8B3A947EA"
+				title: "-100~80"
+				type: "checkmark"
+			}]
+			x: -9.0d
+			y: -4.0d
+		}
+		{
+			id: "10F1D5A1E9C563D8"
+			tasks: [{
+				id: "18DADBE5B887E68D"
+				title: "高山"
+				type: "checkmark"
+			}]
+			x: -9.0d
+			y: -5.5d
+		}
+		{
+			icon: "minecraft:raw_iron"
+			id: "5E46F7D090738417"
+			tasks: [{
+				id: "2A11D986645563DE"
+				type: "checkmark"
+			}]
+			x: -7.0d
+			y: -7.0d
+		}
+		{
+			icon: "minecraft:raw_copper"
+			id: "46EB8E57BF3A872B"
+			tasks: [{
+				id: "5E369A1944B9A087"
+				type: "checkmark"
+			}]
+			x: -5.0d
+			y: -7.0d
+		}
+		{
+			icon: "gtceu:raw_tin"
+			id: "3D87729E9F84B794"
+			tasks: [{
+				id: "2771C8E8BB7267BE"
+				type: "checkmark"
+			}]
+			x: -3.0d
+			y: -7.0d
+		}
+	]
+	title: "矿物"
+}

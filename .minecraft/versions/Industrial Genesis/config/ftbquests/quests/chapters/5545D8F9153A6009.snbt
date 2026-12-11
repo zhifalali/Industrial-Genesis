@@ -1,0 +1,91 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "5545D8F9153A6009"
+	group: ""
+	id: "5545D8F9153A6009"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"本整合包是一个&c硬核向的&r科技整合包。"
+				"科技发展流程&e贴近现实&r，且流程较长。"
+				"当然，若在游玩过程中感到&4枯燥&r，不妨尝试本整合包内置的&a休闲内容&r。"
+				""
+				""
+				"This modpack is a &chardcore&r, technology-focused modpack."
+				"Its tech progression is &erealistic&r with a lengthy progression path."
+				"If you ever find yourself &4bored&r during gameplay, feel free to explore the &aleisure content&r included in this modpack. "
+			]
+			id: "6CC3C93E2FC367EA"
+			shape: "gear"
+			size: 2.0d
+			subtitle: "Industrial Genesis"
+			tasks: [{
+				id: "7102F7547EFC3EFA"
+				title: "Industrial Genesis"
+				type: "checkmark"
+			}]
+			title: "工业溯源"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6CC3C93E2FC367EA"]
+			description: [
+				"人类文明史，即人类&b利用与改造自然&r的历史。"
+				"你携带着人类文明的记忆，骤然降临于这陌生的世界。"
+				"意识到这一点后，你决心在此干出一番事业。"
+				"古人云：&a&l不积小流，无以成江海&r&r。"
+				"于是，你决定先寻找优质的石头，打造石器。"
+				""
+				"The history of human civilization is the story of &butilizing and transforming nature.&r"
+				"You suddenly arrived in this unfamiliar world, carrying the legacy of human civilization."
+				"Realizing this, you are determined to make a difference here."
+				"As the ancients said: &a&lWithout small streams, there would be no great rivers&r&r."
+				"Thus, your first step is to find good stones and craft stone tools."
+			]
+			id: "5DBCF9C91A499AA9"
+			rewards: [{
+				count: 8
+				id: "77588A54C85A693E"
+				item: "minecraft:flint"
+				type: "item"
+			}]
+			shape: "gear"
+			size: 1.0d
+			subtitle: "Stone Age"
+			tasks: [{
+				count: 4L
+				id: "1764ABA9B4950100"
+				item: { Count: 4, id: "minecraft:flint" }
+				type: "item"
+			}]
+			title: "石器时代"
+			x: 1.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5DBCF9C91A499AA9"]
+			id: "1470748CB8A49CBC"
+			rewards: [{
+				id: "02C0A050042605E3"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "gear"
+			subtitle: "Iron  Age"
+			tasks: [{
+				count: 8L
+				id: "11ED8A9E970C5699"
+				item: { Count: 8, id: "minecraft:iron_ingot" }
+				type: "item"
+			}]
+			title: "铁器时代"
+			x: 2.0d
+			y: -1.0d
+		}
+	]
+	title: "介绍"
+}

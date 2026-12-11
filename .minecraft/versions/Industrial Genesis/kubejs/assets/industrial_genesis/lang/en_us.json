@@ -1,0 +1,9 @@
+{
+  "item_group.industrial_genesis.main": "Industrial Genesis",
+  "block.industrial_genesis.custom_shaft": "Custom Shaft",
+  "block.industrial_genesis.small_cogwheel": "Small Cogwheel",
+  "block.industrial_genesis.large_cogwheel": "Large Cogwheel",
+  "block.industrial_genesis.ig_heat_block": "Heat Block",
+  "item_group.industrial_genesis.heat_tab": "Industrial Genesis · Heat",
+  "tip.industrial_genesis.ig_heat_block.needs_lava": "Needs adjacent lava to provide heat"
+}

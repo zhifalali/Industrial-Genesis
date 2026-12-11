@@ -1,0 +1,7 @@
+{
+	chapter_groups: [
+		{ id: "7742F3E23268F95E", title: "信息" }
+		{ id: "009B7FBB51C610E3", title: "机械时代" }
+		{ id: "169CD31788995449", title: "电气时代" }
+	]
+}

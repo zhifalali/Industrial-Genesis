@@ -4,8 +4,32 @@
 # ============================================================
 
 # ---------- 运行环境 / 大体积二进制（约 3.3 GB） ----------
-# 便携式 Minecraft 启动器实例（assets / libraries / versions）
-.minecraft/
+# 启动器共享资源（assets / libraries / 启动器元数据）：不入库
+.minecraft/*
+# 例外：versions/ 下各实例里的 kubejs 脚本与配置要入库（见下方白名单）
+!.minecraft/versions/
+
+# 实例目录先整体排除，只逐层放行 kubejs/ 与 FTB 任务书
+.minecraft/versions/*
+!.minecraft/versions/*/
+.minecraft/versions/*/*
+!.minecraft/versions/*/kubejs/
+
+# FTB Quests 的任务数据是工程内容（不是模组自动生成的配置），单独放行：
+#   config/ftbquests/quests/*.snbt          章节、任务、奖励
+#   defaultconfigs/ftbquests/*.snbt         任务书客户端默认配置
+# 其余 config/ 仍整体排除（机器相关、随模组版本变动）
+!.minecraft/versions/*/config/
+.minecraft/versions/*/config/*
+!.minecraft/versions/*/config/ftbquests/
+!.minecraft/versions/*/defaultconfigs/
+.minecraft/versions/*/defaultconfigs/*
+!.minecraft/versions/*/defaultconfigs/ftbquests/
+# KubeJS 运行时生成的 probe 类型定义（约 70 MB，删掉会自动重建）
+.minecraft/versions/*/kubejs/probe/
+# 实例内的日志/崩溃文件
+.minecraft/versions/*/kubejs/logs/
+
 # Java 运行时
 java/
 # 整合包导出物（每个 3–30 MB 的二进制 zip）
@@ -60,3 +84,4 @@ nosuch
 .vscode/settings.json
 Thumbs.db
 desktop.ini
+

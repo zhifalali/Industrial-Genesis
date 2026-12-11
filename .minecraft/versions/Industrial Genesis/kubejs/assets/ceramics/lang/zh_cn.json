@@ -1,0 +1,22 @@
+{
+  "creative_tab.ceramics": "陶瓷器",
+  "block.ceramics.cistern.tooltip": "相同颜色的水箱可以垂直堆叠以增加容量",
+  "block.ceramics.faucet.tooltip": "将液体从其相邻容器排至下方方块",
+  "block.ceramics.channel.tooltip": "从排液口或其他输液道传输液体",
+  "tooltip.ceramics.crackable": "盛装高温液体会随时间龟裂",
+  "tooltip.ceramics.heat_resistant": "耐热",
+  "item.ceramics.empty_clay_bucket": "黏土桶",
+  "item.ceramics.empty_clay_bucket.tooltip": "若盛装高温液体会龟裂",
+  "item.ceramics.empty_cracked_clay_bucket": "龟裂的黏土桶",
+  "item.ceramics.empty_cracked_clay_bucket.tooltip": "倒空时桶会碎裂",
+  "item.ceramics.fluid_clay_bucket": "黏土桶",
+  "item.ceramics.fluid_clay_bucket.filled": "%s黏土桶",
+  "item.ceramics.cracked_fluid_clay_bucket": "龟裂的黏土桶",
+  "item.ceramics.cracked_fluid_clay_bucket.filled": "%s黏土桶",
+  "item.ceramics.cracked_fluid_clay_bucket.tooltip": "倒空时桶会碎裂",
+  "item.ceramics.solid_clay_bucket": "黏土桶",
+  "item.ceramics.solid_clay_bucket.filled": "%s黏土桶",
+  "item.ceramics.cracked_solid_clay_bucket": "龟裂的黏土桶",
+  "item.ceramics.cracked_solid_clay_bucket.filled": "%s黏土桶",
+  "item.ceramics.cracked_solid_clay_bucket.tooltip": "倒空时桶会碎裂"
+}

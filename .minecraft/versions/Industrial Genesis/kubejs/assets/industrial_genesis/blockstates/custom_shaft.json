@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "axis=x": { "model": "industrial_genesis:block/custom_shaft", "x": 90, "y": 90 },
+    "axis=y": { "model": "industrial_genesis:block/custom_shaft" },
+    "axis=z": { "model": "industrial_genesis:block/custom_shaft", "x": 90, "y": 180 }
+  }
+}

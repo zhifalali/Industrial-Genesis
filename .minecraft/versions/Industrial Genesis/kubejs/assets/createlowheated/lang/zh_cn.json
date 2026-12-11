@@ -1,0 +1,13 @@
+{
+  "block.createlowheated.basic_burner": "基础燃烧器",
+  "block.createlowheated.basic_burner.tooltip": "基础燃烧器",
+  "block.createlowheated.basic_burner.tooltip.behaviour1": "使用_燃料_右键点击，或通过_漏斗/机械手/动力臂_添加燃料",
+  "block.createlowheated.basic_burner.tooltip.behaviour2": "需使用_打火石_从上方右键点燃。持续添加燃料可维持燃烧",
+  "block.createlowheated.basic_burner.tooltip.behaviour3": "可通过 64-RPM 转速鼓风机强化燃烧效果",
+  "block.createlowheated.basic_burner.tooltip.condition1": "需要燃料",
+  "block.createlowheated.basic_burner.tooltip.condition2": "需要打火石",
+  "block.createlowheated.basic_burner.tooltip.condition3": "强化燃烧器",
+  "block.createlowheated.basic_burner.tooltip.summary": "为_锻造盆配方_及_蒸汽引擎_提供热源",
+  "create.recipe.heat_requirement.lowheated": "低温加热",
+  "itemGroup.createlowheated.base": "机械动力：低温加热"
+}

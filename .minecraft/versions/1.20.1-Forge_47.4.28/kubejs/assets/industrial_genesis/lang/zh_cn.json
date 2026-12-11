@@ -1,0 +1,9 @@
+{
+  "item_group.industrial_genesis.main": "工业溯源",
+  "block.industrial_genesis.custom_shaft": "传动轴",
+  "block.industrial_genesis.small_cogwheel": "小齿轮",
+  "block.industrial_genesis.large_cogwheel": "大齿轮",
+  "block.industrial_genesis.ig_heat_block": "工业热源方块",
+  "item_group.industrial_genesis.heat_tab": "工业溯源 · 热源",
+  "tip.industrial_genesis.ig_heat_block.needs_lava": "需要相邻岩浆才能提供热量"
+}

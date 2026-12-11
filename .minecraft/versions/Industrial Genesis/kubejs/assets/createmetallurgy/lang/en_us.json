@@ -1,0 +1,6 @@
+{
+  "createmetallurgy.foundry.cooling": "Stable",
+  "createmetallurgy.foundry.heating": "Heated",
+  "createmetallurgy.foundry.overheating": "SuperHeated",
+  "createmetallurgy.foundry.stable": "LowHeated"
+}

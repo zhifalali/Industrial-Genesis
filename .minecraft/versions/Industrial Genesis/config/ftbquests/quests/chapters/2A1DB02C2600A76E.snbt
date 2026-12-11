@@ -1,0 +1,537 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "2A1DB02C2600A76E"
+	group: "009B7FBB51C610E3"
+	icon: "minecraft:flint"
+	id: "2A1DB02C2600A76E"
+	order_index: 0
+	quest_links: [{
+		id: "0F5357B105E4D6CF"
+		linked_quest: "5DBCF9C91A499AA9"
+		shape: "gear"
+		size: 3.0d
+		x: 0.0d
+		y: 0.0d
+	}]
+	quests: [
+		{
+			dependencies: ["5DBCF9C91A499AA9"]
+			description: [
+				"如图所示，将燧石分别置于主手和副手："
+				"Place flint in both your main hand and offhand as shown:"
+				"{image:ftbquests:textures/do/flint_shard1.png width:200 height:100 align:center}"
+				"对空气右键即可获得燧石碎片。"
+				"Right-click in the air to obtain flint shards."
+				"{image:ftbquests:textures/do/flint_shard2.png width:200 height:100 align:center}"
+			]
+			id: "7346B4E622A61C24"
+			rewards: [
+				{
+					count: 2
+					id: "7760836FC4A5A106"
+					item: "kubejs:flint_shard"
+					type: "item"
+				}
+				{
+					id: "1DC142596E6345F9"
+					type: "xp"
+					xp: 100
+				}
+			]
+			subtitle: "Flint Shard"
+			tasks: [{
+				count: 4L
+				id: "4A7326D14D3D43D1"
+				item: { Count: 4, id: "kubejs:flint_shard" }
+				type: "item"
+			}]
+			title: "燧石碎片"
+			x: 2.5d
+			y: -1.0d
+		}
+		{
+			description: [
+				"破坏树叶以获得木棍，这是制作工具的基础材料。"
+				""
+				"Break leaves to obtain sticks, essential for crafting tools."
+			]
+			id: "6BA90103E57EC287"
+			rewards: [
+				{
+					count: 8
+					id: "4ADAEEE03B21F46B"
+					item: "minecraft:stick"
+					type: "item"
+				}
+				{
+					id: "755A192ECA296171"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+			subtitle: "Stick"
+			tasks: [{
+				count: 4L
+				id: "548F3375ACB466E2"
+				item: { Count: 4, id: "minecraft:stick" }
+				type: "item"
+			}]
+			title: "木棍"
+			x: 2.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["493F8A3776168D6C"]
+			description: [
+				"破坏草可获得植物纤维，进而合成草绳。"
+				""
+				"Break grass to obtain plant fiber, which can then be crafted into plant string."
+			]
+			id: "1C2161248B0A6AE6"
+			rewards: [{
+				count: 4
+				id: "39052AB824BC3C38"
+				item: "kubejs:plant_string"
+				type: "item"
+			}]
+			subtitle: "Plant String"
+			tasks: [
+				{
+					count: 3L
+					id: "7AEDBEC04E883D20"
+					item: { Count: 3, id: "kubejs:plant_fiber" }
+					type: "item"
+				}
+				{
+					id: "1D92D748C2C5B837"
+					item: "kubejs:plant_string"
+					type: "item"
+				}
+			]
+			title: "草绳"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5469C31B28AECAF8"]
+			id: "0CC8EA09A2E593FB"
+			rewards: [{
+				count: 16
+				id: "3B28328DBA44D97C"
+				item: "minecraft:oak_log"
+				type: "item"
+			}]
+			size: 2.0d
+			tasks: [{
+				count: 8L
+				id: "1A51134B559A630E"
+				item: {
+					Count: 1
+					id: "ftbfiltersystem:smart_filter"
+					tag: {
+						"ftbfiltersystem:filter": "item_tag(minecraft:logs)"
+					}
+				}
+				title: "木头"
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0CC8EA09A2E593FB"
+				"493F8A3776168D6C"
+			]
+			id: "7F1E9042F679A1E3"
+			shape: "octagon"
+			tasks: [{
+				id: "1234C2CF8AF5AEB5"
+				item: "minecraft:crafting_table"
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7F1E9042F679A1E3"]
+			id: "313F1E701460AA59"
+			tasks: [
+				{
+					id: "3976F8F4DF679B52"
+					item: {
+						Count: 1
+						id: "gtceu:flint_pickaxe"
+						tag: {
+							Damage: 0
+							DisallowContainerItem: 0b
+							GT.Behaviours: {
+								TorchPlacing: 1b
+							}
+							GT.Tool: {
+								DefaultEnchantments: [ ]
+								HarvestLevel: 1
+								MaxDamage: 63
+								ToolSpeed: 4.0f
+							}
+							HideFlags: 2
+						}
+					}
+					type: "item"
+				}
+				{
+					id: "37A0E8A56E1284BC"
+					item: {
+						Count: 1
+						id: "gtceu:flint_shovel"
+						tag: {
+							Damage: 0
+							DisallowContainerItem: 0b
+							GT.Behaviours: { }
+							GT.Tool: {
+								DefaultEnchantments: [ ]
+								HarvestLevel: 1
+								MaxDamage: 63
+								ToolSpeed: 4.0f
+							}
+							HideFlags: 2
+						}
+					}
+					type: "item"
+				}
+			]
+			title: "更多工具"
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"6BA90103E57EC287"
+				"7346B4E622A61C24"
+			]
+			id: "493F8A3776168D6C"
+			tasks: [{
+				id: "6B02E025F344C3E7"
+				item: {
+					Count: 1
+					id: "gtceu:flint_knife"
+					tag: {
+						Damage: 45
+						GT.Behaviours: { }
+						GT.Tool: {
+							AttackDamage: 1.0f
+							AttackSpeed: 3.0f
+							DefaultEnchantments: [{
+								id: "minecraft:fire_aspect"
+								lvl: 1s
+							}]
+							MaxDamage: 64
+						}
+					}
+				}
+				type: "item"
+			}]
+			title: "简易工具"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["313F1E701460AA59"]
+			description: [
+				"随着你向下挖，你会发现如下图展示的提示："
+				"{image:ftbquests:textures/do/tishi1.png width:100 height:100 align:center}"
+				"它告诉你挖掘方块所用的耐久，"
+				"和稿子的挖掘等级与方块高度有关"
+				"可以在https://www.desmos.com/calculator/q3zoxvbr1k里查看关系"
+			]
+			icon: {
+				Count: 1
+				id: "gtceu:flint_pickaxe"
+				tag: {
+					Damage: 0
+					DisallowContainerItem: 0b
+					GT.Behaviours: {
+						TorchPlacing: 1b
+					}
+					GT.Tool: {
+						DefaultEnchantments: [ ]
+						HarvestLevel: 1
+						MaxDamage: 63
+						ToolSpeed: 4.0f
+					}
+					HideFlags: 2
+				}
+			}
+			id: "5B5EF77395C2ADEA"
+			tasks: [{
+				id: "39539EBDC84A8057"
+				type: "checkmark"
+			}]
+			title: "耐久消耗"
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["313F1E701460AA59"]
+			id: "16152B5CE34D9980"
+			tasks: [{
+				count: 8L
+				id: "6580FA585DF25217"
+				item: { Count: 8, id: "minecraft:cobblestone" }
+				type: "item"
+			}]
+			title: "圆石"
+			x: 13.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1C2161248B0A6AE6"]
+			id: "5469C31B28AECAF8"
+			tasks: [{
+				id: "58773C061FF69F73"
+				item: {
+					Count: 1
+					id: "gtceu:flint_axe"
+					tag: {
+						Damage: 31
+						GT.Behaviours: { }
+						GT.Tool: {
+							AttackDamage: 6.0f
+							AttackSpeed: -3.2f
+							DefaultEnchantments: [ ]
+							HarvestLevel: 1
+							MaxDamage: 64
+							ToolSpeed: 2.0f
+						}
+					}
+				}
+				type: "item"
+			}]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6BA90103E57EC287"]
+			id: "4A7A8417F45B9D61"
+			tasks: [{
+				count: 4L
+				id: "7E41D1F05EDFEEB2"
+				item: { Count: 4, id: "better_campfires:firewood" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5DBCF9C91A499AA9"
+				"4A7A8417F45B9D61"
+			]
+			icon: "minecraft:campfire"
+			id: "7A0BF9DDD6DF3AFF"
+			tasks: [{
+				id: "668592B9735C4AEE"
+				type: "checkmark"
+			}]
+			x: 2.5d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7A0BF9DDD6DF3AFF"]
+			id: "443F24BCA08AEF6C"
+			tasks: [{
+				id: "4C7150B2015D0D8B"
+				item: "minecraft:torch"
+				type: "item"
+			}]
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			id: "4C185421511A5341"
+			tasks: [
+				{
+					id: "195C9FBCF945B3AA"
+					item: "gtceu:empty_wooden_form"
+					type: "item"
+				}
+				{
+					id: "326028A85FF0295B"
+					item: "gtceu:brick_wooden_form"
+					type: "item"
+				}
+			]
+			x: 3.5d
+			y: 6.5d
+		}
+		{
+			dependencies: [
+				"4C185421511A5341"
+				"6E9E0BBE49671CF9"
+			]
+			id: "3D24A96F8E39B1CB"
+			tasks: [{
+				count: 5L
+				id: "7F8B2CDF6ED616ED"
+				item: { Count: 5, id: "gtceu:compressed_clay" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: 7.5d
+		}
+		{
+			id: "6E9E0BBE49671CF9"
+			tasks: [{
+				count: 16L
+				id: "78C325416D5A2476"
+				item: { Count: 16, id: "minecraft:clay_ball" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 6.5d
+		}
+		{
+			dependencies: ["6E9E0BBE49671CF9"]
+			id: "1D97151CCB2150E4"
+			tasks: [{
+				count: 3L
+				id: "201275DAF525A11D"
+				item: { Count: 4, id: "minecraft:clay" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"1D97151CCB2150E4"
+				"3D24A96F8E39B1CB"
+				"7A0BF9DDD6DF3AFF"
+			]
+			id: "1B087CE7DBCE86B3"
+			tasks: [
+				{
+					count: 5L
+					id: "125E7772C00FE851"
+					item: { Count: 5, id: "minecraft:brick" }
+					type: "item"
+				}
+				{
+					count: 3L
+					id: "5AF39796CBC07467"
+					item: { Count: 3, id: "minecraft:terracotta" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 9.5d
+		}
+		{
+			id: "24D7A5913AEACC96"
+			tasks: [
+				{
+					count: 3L
+					id: "03423C395EB2B3D9"
+					item: { Count: 3, id: "minecraft:sand" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "43872F49527F2510"
+					item: { Count: 4, id: "minecraft:gravel" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "2548155FB19B71BC"
+					item: { Count: 2, id: "minecraft:clay_ball" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "163A36BE1D13BF2E"
+					item: { Count: 8, id: "createmetallurgy:refractory_mortar" }
+					type: "item"
+				}
+			]
+			x: 15.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"24D7A5913AEACC96"
+				"16152B5CE34D9980"
+			]
+			id: "6E573215856C4827"
+			tasks: [{
+				id: "5C4F8E747ABEB24B"
+				item: "createlowheated:basic_burner"
+				type: "item"
+			}]
+			x: 13.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6E573215856C4827"
+				"1B087CE7DBCE86B3"
+			]
+			id: "5BE21B89B4BED43E"
+			tasks: [{
+				id: "5D5156CE571C2200"
+				item: "ceramics:kiln"
+				type: "item"
+			}]
+			x: 13.5d
+			y: 9.5d
+		}
+		{
+			dependencies: ["1243F80B3C9945CE"]
+			id: "4D803C49B458FB99"
+			tasks: [{
+				id: "6B46F7954144BF85"
+				item: {
+					Count: 1
+					id: "ftbfiltersystem:smart_filter"
+					tag: {
+						"ftbfiltersystem:filter": "or(item(createcasing:bamboo_shaft)item(createcasing:cherry_shaft)item(createcasing:acacia_shaft)item(createcasing:birch_shaft)item(createcasing:mangrove_shaft)item(createcasing:oak_shaft)item(createcasing:dark_oak_shaft)item(createcasing:jungle_shaft)item(createcasing:spruce_shaft))"
+					}
+				}
+				type: "item"
+			}]
+			x: 9.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["0CC8EA09A2E593FB"]
+			id: "1243F80B3C9945CE"
+			tasks: [{
+				count: 4L
+				id: "29DDA52B8E219F82"
+				item: {
+					Count: 4
+					id: "ftbfiltersystem:smart_filter"
+					tag: {
+						"ftbfiltersystem:filter": "item_tag(create:vanilla_stripped_logs)"
+					}
+				}
+				type: "item"
+			}]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4D803C49B458FB99"]
+			icon: "createcasing:bamboo_shaft"
+			id: "71517F933294C3E0"
+			tasks: [{
+				id: "473DE3982F9E6574"
+				type: "checkmark"
+			}]
+			x: 8.0d
+			y: -1.0d
+		}
+	]
+	title: "石器时代"
+}
