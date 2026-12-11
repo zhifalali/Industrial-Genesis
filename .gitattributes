@@ -1,0 +1,10 @@
+# 统一换行处理，二进制文件不参与文本转换
+* text=auto
+
+*.jar      binary
+*.png      binary
+*.ogg      binary
+*.nbt      binary
+*.zip      binary
+*.mrpack   binary
+*.pdf      binary

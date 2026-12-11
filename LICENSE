@@ -1,0 +1,55 @@
+# Industrial Genesis 整合包许可协议
+
+**版本 1.0 · 2026-12-12 · 版权归 Industrial Genesis 作者（@zhifalali）所有**
+
+本协议适用于本仓库中的**原创内容**，包括但不限于 KubeJS 脚本（`kubejs/`）、FTB 任务书（`config/ftbquests/` 与 `defaultconfigs/`）、配置调整、文档（`kubejs-word/`、`*.md`）与工具脚本。
+
+第三方模组（mod）的代码、贴图与字体版权归其各自作者所有，**不在本协议覆盖范围内**，详见第 4 条。
+
+---
+
+## 1. 授予的权利
+
+在不违反以下条款的前提下，你可以免费：
+
+1. **游玩与部署**：下载、安装、游玩本整合包，包括部署到私人或公开的 Minecraft 服务器。
+2. **创作与传播**：录制视频、直播、截图、撰写文章，并从中获得平台分成或赞助。
+3. **个人修改**：为自己的存档或服务器修改配方、任务、脚本与配置，无需告知作者。
+4. **备份与迁移**：为存档迁移、换机、归档目的复制本包。
+
+## 2. 分发条件
+
+1. **原样分享**：分发**未修改**的整合包时，必须保留本协议文件与作者署名，并注明原仓库地址。
+2. **修改后分发**：公开分发修改版（改配方、加模组、改任务线均算）需**事先取得作者书面许可**；获准后必须在显著位置注明「基于 Industrial Genesis 修改」，并列出主要改动。
+3. **不得移除声明**：不得删除或隐藏本协议、作者署名与仓库链接。
+
+## 3. 禁止行为
+
+1. 将本整合包（含修改版与未修改版）用于**付费售卖**、付费墙下载、会员专属分发，或以任何形式打包进商业产品。
+2. 声称本整合包的脚本、任务书、文档与配置为**自己原创**。
+3. 将「Industrial Genesis」名称或图标注册为商标、域名，或用于误导性宣传。
+4. 以违反 Minecraft EULA 的方式使用本包（例如售卖客户端、代充等）。
+
+## 4. 第三方内容
+
+1. 本仓库**不包含**任何模组 jar、资源包与字体。游玩时下载的模组，其使用、分发与修改须遵守**各自的许可协议**。
+2. 若你要对外分发包含第三方模组的完整整合包，须自行取得这些模组的再分发许可 —— 本协议不替代也不扩展它们的授权。
+3. 本仓库的 LaTeX 文档包含第三方商标与模组名称，仅作教学引用。
+
+## 5. 免责声明
+
+本整合包按「现状」提供，不附带任何明示或默示担保，包括但不限于适销性与特定用途适用性。作者不对因使用本包导致的存档损坏、数据丢失、服务器故障或任何间接损失承担责任。使用前请自行备份存档。
+
+## 6. 协议变更
+
+作者保留发布新版协议的权利；已发布版本的内容仍适用其发布时的协议版本。若本协议与第三方模组许可冲突，就第三方内容而言以第三方许可为准。
+
+---
+
+## English Summary
+
+Copyright (c) 2026 Industrial Genesis authors (@zhifalali). All rights reserved.
+
+You may play, run on servers, create videos/streams, and modify the pack privately at no cost. Redistributing an **unmodified** copy requires keeping this license and attribution. Redistributing a **modified** copy requires prior written permission and clear attribution. Selling the pack, paywalling it, or claiming authorship of its scripts, quests, and documentation is prohibited. Third-party mods remain under their own licenses and are not covered here. Provided "as is", without warranty.
+
+For permissions, open an issue in the upstream repository or contact the owner via GitHub (@zhifalali).
